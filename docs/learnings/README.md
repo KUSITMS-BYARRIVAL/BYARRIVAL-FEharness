@@ -8,7 +8,7 @@
 
 | 증상 | 기록 |
 | --- | --- |
-| | |
+| iOS 입력창(TextInput)에서 영문 g·j·p·y 아래꼬리가 잘림 (한글은 정상) | [ios_textinput_line_height_clipping.md](ios_textinput_line_height_clipping.md) |
 
 ## 패턴 — 구현·설계 시 참고
 

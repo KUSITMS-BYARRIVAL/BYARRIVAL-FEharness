@@ -86,6 +86,7 @@ paths:
 - HTML 태그(`div`, `span`, `img` 등) 금지 — `View`, `Text`, `Pressable` 등 RN 컴포넌트 사용. 이미지는 `expo-image`의 `Image`
 - 문자열은 반드시 `<Text>` 안에 둔다 (RN은 `View`에 텍스트를 직접 넣으면 에러)
 - 스타일은 NativeWind `className` + `cn()` 우선. `style` prop은 애니메이션 값 등 className으로 안 되는 경우에만
+- `TextInput`에는 `text-body*` 같은 행간 포함 타이포 클래스 금지 — iOS에서 영문 아래꼬리가 잘린다. `font-pretendard-*` + `text-[Npx]`로 지정 ([상세](../../docs/learnings/ios_textinput_line_height_clipping.md))
 
 ## 컴포넌트 재사용
 
