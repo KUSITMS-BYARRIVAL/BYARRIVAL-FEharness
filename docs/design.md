@@ -47,9 +47,17 @@ Tailwind 기본 radius도 교체돼 아래만 존재한다 (`rounded-lg` 등은 
 - Tailwind 기본 스케일을 쓴다. Figma 값이 스케일에 정확히 일치하면 이름 있는 클래스(`p-4`, `gap-2.5`), 없으면 arbitrary(`p-[18px]`).
 - 가까운 스케일로 근사하지 않는다.
 
+## 아이콘
+
+- Figma SVG를 `assets/icons/{name}.svg`로 두고, `assets/icons/index.ts`에 `파일명 PascalCase + Icon` 이름으로 export한다. 아이콘 라이브러리는 쓰지 않는다.
+  - 사용: `import { ArrowLeftSIcon } from "@/assets/icons";` (`.svg` 직접 import는 ESLint가 막는다)
+- 색·크기는 사용처에서 prop으로 정한다: `<ArrowLeftSIcon color={SEMANTIC.icon.brand} width={32} height={32} />`. 색·크기별로 파일을 나누지 않는다.
+  - SVG의 `stroke`/`fill`은 `currentColor`로 바꾸고, `viewBox`는 지우지 않는다 (지우면 크기 조절이 안 된다).
+  - 예외: Figma에서 크기별로 그림(비율·선 굵기)이 다르면 파일을 나눈다 (`arrow-left-s.svg`·`arrow-left-l.svg`).
+- Jest에서는 `.svg`가 `SvgMock`으로 대체된다 (`__mocks__/svg-mock.js`).
+
 ## 미정
 
 정해지기 전까지 임의로 결정하지 말고 사용자에게 확인한다.
 
-- 아이콘 사용 방식 (SVG · 아이콘 라이브러리 등) — 아이콘이 필요하면 임의로 라이브러리를 추가하지 말 것
 - 그림자(shadow) 토큰
