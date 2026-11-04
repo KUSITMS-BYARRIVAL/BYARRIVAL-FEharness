@@ -51,6 +51,7 @@ src/
 ├ lib/          # 외부 라이브러리 설정, 감싼 코드 (cn, axios 등)
 ├ utils/        # 직접 만든 유틸 함수 (formatDate 등)
 ├ theme/        # 디자인 토큰 (colors, radius, typography)
+├ mocks/        # API 연결 전 목데이터 ({도메인}.ts)
 └ types/        # 앱 전체 공통 타입
 ```
 

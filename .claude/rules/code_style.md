@@ -83,6 +83,7 @@ paths:
 - **`lib/`**: 외부 라이브러리 설정·래핑 코드 (`cn`, axios 인스턴스, `queryClient` 등)
 - **`utils/`**: 직접 만든 순수 함수. React 상태·UI 로직 포함 금지
 - **`theme/`**: 디자인 토큰. 색상·radius·타이포 값을 컴포넌트에 하드코딩하지 말고 토큰 기반 클래스를 쓴다 (자세한 건 [design.md](../../docs/design.md))
+- **`mocks/`**: API 연결 전 퍼블리싱용 목데이터. 도메인별 파일 `{도메인}.ts` (예: `article.ts`). `screens`에서만 import — `components`는 props로 받는다. API 연결 후 삭제
 - **`types/`**: 앱 전체 공통 타입. 도메인 타입 배치 규칙은 **미정** — 도메인 타입을 새로 만들 일이 생기면 사용자에게 먼저 확인
 
 의존성 금지 요약: `apis → hooks/components/screens/stores`, `hooks → components/screens`, `components → apis/stores/Query 훅/screens`, `components`·`screens`에서 axios 직접 호출, `utils`에 React 코드.
