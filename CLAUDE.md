@@ -43,7 +43,7 @@ Expo는 SDK마다 breaking change가 있다. Expo · EAS · React Native API를 
 ```
 src/
 ├ app/          # 경로 연결 (Expo Router) — 라우트 파일만. 컴포넌트·훅·유틸 두지 않음
-├ screens/      # {도메인}/ 화면 + {도메인}/components/ 도메인 전용 컴포넌트
+├ screens/      # {도메인}/ 화면 + {도메인}/_components/ 도메인 전용, _components/ 도메인 간 공용
 ├ components/   # 도메인을 모르는 공통 컴포넌트
 ├ apis/         # 도메인별 API 함수
 ├ stores/       # Zustand 스토어
