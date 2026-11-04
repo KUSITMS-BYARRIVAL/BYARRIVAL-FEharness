@@ -1,0 +1,7 @@
+# 세션 로그·스크래치패드 (로컬 전용)
+.dev/
+
+# 세션 인계 메모 (/handoff, 로컬 전용)
+/HANDOFF.md
+
+.DS_Store
