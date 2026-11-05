@@ -34,6 +34,7 @@ Expo는 SDK마다 breaking change가 있다. Expo · EAS · React Native API를 
 - 라우팅: Expo Router
 - 스타일: NativeWind v4 (Tailwind 3) + `cn()` ([src/lib/cn.ts](src/lib/cn.ts)), 디자인 토큰은 `src/theme/`
 - 서버 상태: TanStack Query + Axios / 전역 상태: Zustand
+- 인앱 브라우저: `expo-web-browser` (기사 원문 보기)
 - 테스트: Jest (`jest-expo`) + React Native Testing Library / E2E: Maestro (미설치)
 - 품질: ESLint (`eslint-config-expo`) · Prettier · Husky + lint-staged
 - 패키지 매니저: npm / 빌드·배포: EAS
