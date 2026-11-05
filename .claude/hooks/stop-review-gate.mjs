@@ -15,7 +15,7 @@ import { readSession, markGate } from './session-state.mjs';
 // ── 프로젝트 설정 (폴더 구조가 바뀌면 아래 두 패턴과 CLAUDE.md 「자동 리뷰 게이트」를 함께 수정) ──
 const SECURITY_PATTERN = /([\\/]src[\\/]apis[\\/]|auth|\.env)/i;
 const TEST_TARGET_PATTERN =
-  /[\\/]src[\\/](components|hooks|stores|utils|lib)[\\/].*\.tsx?$/;
+  /[\\/]src[\\/]((components|hooks|stores|utils|lib)[\\/]|screens[\\/](.+[\\/])?_components[\\/]).*\.tsx?$/;
 // ──────────────────────────────────────────────────────
 
 // 테스트·타입 파일, barrel export(index.ts)는 테스트 작성 대상이 아니다

@@ -23,7 +23,8 @@ paths:
 - **위치**: 대상 파일과 같은 폴더의 `__tests__/`에 co-location (리뷰 게이트 훅이 이 위치에서만 테스트를 찾는다).
   - 예: `src/lib/__tests__/cn.test.ts`, `src/components/calendar-section/__tests__/calendar-section.test.tsx`
   - **`src/app/` 안에는 테스트를 두지 않는다** — Expo Router가 `app/`의 파일을 전부 라우트로 인식한다.
-- **대상**: `components` / `hooks` / `stores` / `utils` / `lib`.
+- **대상**: `components` / `hooks` / `stores` / `utils` / `lib` / `screens/**/_components`.
+  - 화면 파일(`screens/{도메인}/{화면}.tsx`, 예: `ride/condition.tsx`)은 단위 테스트 대상이 아니다 — 조립·화면 이동은 E2E(Maestro)로 확인한다.
 - **파일명**: 대상 파일명 + `.test.ts(x)` (예: `use-debounce.test.ts`).
 - 구현 세부사항(내부 state, 훅 호출 순서)이 아니라 **실제 동작과 결과**를 검증한다.
 - `describe` / `it` 설명 문구는 **한국어**로 작성한다.

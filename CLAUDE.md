@@ -110,7 +110,7 @@ TestFlight로 사용성 테스트(UT)를 하기 위한 퍼블리싱 단계. API 
 
 훅이 아래를 강제한다. 차단 메시지를 받으면 우회하지 말고 해당 스킬을 실행할 것.
 
-- `src/components/`·`src/hooks/`·`src/stores/`·`src/utils/`·`src/lib/` 변경에 대응 테스트가 없으면 턴 종료 시 `/test` 지시 (세션당 1회)
+- `src/components/`·`src/hooks/`·`src/stores/`·`src/utils/`·`src/lib/`·`src/screens/**/_components/` 변경에 대응 테스트가 없으면 턴 종료 시 `/test` 지시 (세션당 1회)
 - `src/apis/`·인증·`.env` 변경 시 턴 종료 시 `/security-review` 지시 (세션당 1회)
 - `/quality-review` 없이 `gh pr create`·`/pr` 실행 시 **차단**
 

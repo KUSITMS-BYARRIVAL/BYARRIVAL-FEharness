@@ -1,5 +1,5 @@
 ---
-description: 단위 테스트 작성. src/components/ · src/hooks/ · src/stores/ · src/utils/ · src/lib/ 아래 파일을 새로 만들거나 수정한 직후 사용할 것. 테스트 케이스를 먼저 제안하고 승인 후 작성한다.
+description: 단위 테스트 작성. src/components/ · src/hooks/ · src/stores/ · src/utils/ · src/lib/ · src/screens/**/_components/ 아래 파일을 새로 만들거나 수정한 직후 사용할 것. 테스트 케이스를 먼저 제안하고 승인 후 작성한다.
 ---
 
 지정한 파일의 단위 테스트를 작성한다. 테스트 케이스 목록을 먼저 제안하고 사용자 승인 후에만 파일을 생성한다.
@@ -16,7 +16,7 @@ description: 단위 테스트 작성. src/components/ · src/hooks/ · src/store
 
 - 테스트 실행 명령: `npm test -- <작성한 테스트 파일 경로>` (해당 파일만 실행)
 - 테스트 작성 규칙: `.claude/rules/testing_guide.md`
-- 테스트 대상 계층: `src/components/` · `src/hooks/` · `src/stores/` · `src/utils/` · `src/lib/`
+- 테스트 대상 계층: `src/components/` · `src/hooks/` · `src/stores/` · `src/utils/` · `src/lib/` · `src/screens/**/_components/` (화면 파일 자체는 제외)
 - 테스트 경로 규칙: `<대상 파일 폴더>/__tests__/<대상 파일명>.test.ts(x)` (컴포넌트는 `.tsx`)
   - 예: `src/components/user-card.tsx` → `src/components/__tests__/user-card.test.tsx`
   - 이 경로·이름이어야 리뷰 게이트 훅(`stop-review-gate`)이 테스트로 인정한다
