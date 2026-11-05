@@ -46,6 +46,9 @@ Tailwind 기본 radius도 교체돼 아래만 존재한다 (`rounded-lg` 등은 
 
 - Tailwind 기본 스케일을 쓴다. Figma 값이 스케일에 정확히 일치하면 이름 있는 클래스(`p-4`, `gap-2.5`), 없으면 arbitrary(`p-[18px]`).
 - 가까운 스케일로 근사하지 않는다.
+- 화면 하단 여백은 iOS·Android 안전 영역을 함께 고려한다 (`bottom` = `useSafeAreaInsets()`).
+  - Figma 여백이 인디케이터 영역을 포함하면 (하단 고정 버튼 등): `paddingBottom: Math.max(bottom, Figma 여백)`
+  - 인디케이터 영역이 따로 있으면 (탭바·바텀시트): `paddingBottom: bottom + 인디케이터 위 여백`
 
 ## 아이콘
 
