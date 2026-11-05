@@ -15,7 +15,9 @@ try {
   process.exit(0);
 }
 
-const match = (payload?.prompt ?? '').trimStart().match(/^\/([\w:-]+)/);
+// VS Code 확장은 열린 파일·선택 영역을 <ide_*> 태그로 프롬프트 앞에 붙이므로 떼고 검사한다
+const prompt = (payload?.prompt ?? '').replace(/^(\s*<(ide_\w+)>[\s\S]*?<\/\2>)*/, '');
+const match = prompt.trimStart().match(/^\/([\w:-]+)/);
 if (!match) process.exit(0);
 const skill = match[1];
 
