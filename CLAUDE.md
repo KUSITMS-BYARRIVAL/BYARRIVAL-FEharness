@@ -61,7 +61,8 @@ src/
 TestFlight로 사용성 테스트(UT)를 하기 위한 퍼블리싱 단계. API 연결 단계로 넘어가면 이 섹션을 지운다.
 
 - 전체 화면이 아니라 UT에 필요한 화면만 퍼블리싱한다. 범위는 [docs/plan_spec.md](docs/plan_spec.md) 「화면 사양」에 있는 화면
-- API 함수 · Query 훅 · Zustand 스토어는 만들지 않는다. 데이터는 `mocks/`
+- API 함수 · Query 훅은 만들지 않는다. 데이터는 `mocks/`
+- Zustand 스토어는 화면 간 공유 상태 · 전역 UI(모달 · 토스트)에만 쓴다. 서버 데이터는 넣지 않는다
 - 화면 안 UI 상태(선택한 칩, 입력값)는 `useState`로만 처리
 - 화면 이동(`router`)까지 연결한다
 - 세션·가드(`SessionProvider` · `Stack.Protected`) 없음
