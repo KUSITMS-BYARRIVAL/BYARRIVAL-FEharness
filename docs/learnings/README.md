@@ -10,6 +10,7 @@
 | --- | --- |
 | iOS 입력창(TextInput)에서 영문 g·j·p·y 아래꼬리가 잘림 (한글은 정상) | [ios_textinput_line_height_clipping.md](ios_textinput_line_height_clipping.md) |
 | Android에서 달·페이지를 넘긴 뒤 반복 칸(캘린더 등)의 둥근 모서리가 사라지고 직각으로 보임 (처음 렌더링은 정상) | [nativewind_reused_view_loses_radius.md](nativewind_reused_view_loses_radius.md) |
+| Android에서 짧은 한글 텍스트(탭 라벨 등)의 끝 글자가 잘림 — 줄바꿈 없이 '보관함'이 '보관'으로 보임 (iOS는 정상) | [android_text_last_char_clipped.md](android_text_last_char_clipped.md) |
 
 ## 패턴 — 구현·설계 시 참고
 
