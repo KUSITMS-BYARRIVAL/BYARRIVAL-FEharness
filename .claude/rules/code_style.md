@@ -66,7 +66,7 @@ paths:
 
 - **`app/`**: 라우트 파일만. `screens/`의 화면을 import해 렌더링만 하고 UI·비즈니스 로직 작성 금지. `_layout.tsx`는 네비게이터 정의
 - **`screens/{도메인}/`**: 화면 컴포넌트 `{화면}.tsx` (예: `ride/condition.tsx`). 도메인 단위는 [plan_spec.md](../../docs/plan_spec.md) §5 라우트 구조를 따른다. HTTP 요청은 반드시 `hooks`를 통한다
-  - 서버에서 오지 않는 고정 문구·선택지(예: 컨디션 단계, 온보딩 단계 수)는 `screens/{도메인}/_constants.ts`에 co-location한다
+  - 서버에서 오지 않는 고정 문구·선택지(예: 컨디션 단계, 온보딩 단계 수)는 `screens/{도메인}/_constants.ts`에 co-location한다. 여러 도메인이 같이 쓰면 `screens/_constants.ts` (예: 사용자 유형별 문구 `COMMUTE_WORDS`)
   - 컴포넌트 배치 기준:
 
     | 상황 | 위치 |
