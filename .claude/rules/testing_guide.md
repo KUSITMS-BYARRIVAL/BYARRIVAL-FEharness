@@ -40,4 +40,4 @@ paths:
 ## 참고
 
 - 기술 스택(테스트 도구 포함) → [CLAUDE.md](../../CLAUDE.md)의 「기술 스택」
-- 테스트 대상의 도메인·사양 → [docs/plan_spec.md](../../docs/plan_spec.md)
+- 테스트 대상 화면의 사양 → [docs/screens/{도메인}.md](../../docs/screens/) · 도메인 용어 → [docs/plan_spec.md](../../docs/plan_spec.md)

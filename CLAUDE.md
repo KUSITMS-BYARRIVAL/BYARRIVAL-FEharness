@@ -60,7 +60,7 @@ src/
 
 TestFlight로 사용성 테스트(UT)를 하기 위한 퍼블리싱 단계. API 연결 단계로 넘어가면 이 섹션을 지운다.
 
-- 전체 화면이 아니라 UT에 필요한 화면만 퍼블리싱한다. 범위는 [docs/plan_spec.md](docs/plan_spec.md) 「화면 사양」에 있는 화면
+- 전체 화면이 아니라 UT에 필요한 화면만 퍼블리싱한다. 범위는 [docs/plan_spec.md](docs/plan_spec.md) 「화면 사양」 표에 있는 화면
 - API 함수 · Query 훅은 만들지 않는다. 데이터는 `mocks/`
 - Zustand 스토어는 화면 간 공유 상태 · 전역 UI(모달 · 토스트)에만 쓴다. 서버 데이터는 넣지 않는다
 - 화면 안 UI 상태(선택한 칩, 입력값)는 `useState`로만 처리
@@ -78,15 +78,15 @@ TestFlight로 사용성 테스트(UT)를 하기 위한 퍼블리싱 단계. API 
 
 ## 읽기 규칙
 
-- 단순 질문 · 설명 요청 → 아래 **상황별 확인** 목록의 파일을 읽지 말 것. 단, 이 프로젝트의 도메인·사양에 대한 질문이면 [docs/plan_spec.md](docs/plan_spec.md)만 읽는다.
+- 단순 질문 · 설명 요청 → 아래 **상황별 확인** 목록의 파일을 읽지 말 것. 단, 이 프로젝트의 도메인·라우트에 대한 질문이면 [docs/plan_spec.md](docs/plan_spec.md)만, 특정 화면에 대한 질문이면 `docs/screens/{도메인}.md`만 읽는다.
 - 코드 작성 · 수정 작업 → 해당하는 항목만 Read로 읽고 시작.
 - `.claude/rules/`의 룰은 매칭 파일을 **읽을 때** 자동 주입된다. 따라서 **새 파일을 처음 만들 때는** 주입이 늦으므로 [code_style.md](.claude/rules/code_style.md)를 먼저 직접 Read할 것. 새 테스트 파일을 만들 때는 [testing_guide.md](.claude/rules/testing_guide.md)도 먼저 Read할 것.
 
 ## 상황별 확인
 
-- 새 기능 설계 · 도메인 판단 시 → [docs/plan_spec.md](docs/plan_spec.md) 해당 섹션
+- 새 기능 설계 · 도메인 판단 · 라우트 추가 시 → [docs/plan_spec.md](docs/plan_spec.md) 해당 섹션
 - 기술 선택·구조 결정의 근거가 필요할 때 → [docs/decisions/README.md](docs/decisions/README.md)의 「결정」 표를 훑고, 걸리는 항목의 파일만 읽을 것
-- 화면 작업 시 → [docs/plan_spec.md](docs/plan_spec.md) 해당 화면 사양
+- 화면 작업 시 → `docs/screens/{도메인}.md`만 (도메인 = `src/screens/` 폴더 이름. 예: 홈 화면 → `home.md`). plan_spec 전체를 읽지 말 것
 - UI 작성 · 스타일(색·글꼴·간격·둥글기) 수정 시 → [docs/design.md](docs/design.md)
 - Expo · RN API 사용 시 → 위 「Expo는 계속 바뀐다」의 문서 / 그 외 새로운·불확실한 라이브러리 API → context7 MCP
 - 디버깅·이상 증상 발견 시 → [docs/learnings/README.md](docs/learnings/README.md)의 「증상」 표를 먼저 훑고, 걸리는 항목의 파일만 읽을 것
