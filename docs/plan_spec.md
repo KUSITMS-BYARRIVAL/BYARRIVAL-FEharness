@@ -66,7 +66,7 @@ src/app/
 ├── +not-found.tsx               # (미구현) 존재하지 않는 경로 진입 시 화면
 │
 ├── (auth)/                      # ── 비로그인 영역 (_layout 없음 → 루트 Stack) ──
-│   ├── intro.tsx                # 서비스 소개 인트로 → sign-in (replace)
+│   ├── intro.tsx                # 서비스 소개 인트로 (스플래시 대신 보여주는 화면) → sign-in (replace)
 │   └── sign-in.tsx              # 로그인 (카카오 / Apple) → 항상 nickname
 │
 ├── (onboarding)/                # ── 온보딩 (_layout 없음 → 루트 Stack. Progress Stepper는 화면마다 렌더) ──
@@ -114,7 +114,10 @@ src/app/
 ```
 
 - **[임시]** 로그인·온보딩 분기 — 지금은 로그인 버튼이 항상 온보딩으로 보내고, 가드는 `(app)/_layout`의 `Redirect` 하나뿐이다. API 연동 때 세션(`SessionProvider`)과 `Stack.Protected`로 비로그인→`(auth)` / 온보딩 미완료→`(onboarding)` / 완료→`(app)` 분기를 도입한다
-- **[미정]** `(auth)/intro.tsx` — 로고만 보이는 스플래시면 라우트 없이 `expo-splash-screen`으로 대체
+- **[확정]** `(auth)/intro.tsx` — 스플래시 역할을 하는 인트로 화면. 라우트로 유지한다
+  - 앱 실행 직후 JS가 뜨기 전에는 OS 기본 스플래시(`app.json`의 이미지·배경색)가 반드시 보인다. 이 스플래시를 인트로 첫 화면과 같은 배경·로고로 맞춰 하나의 화면처럼 이어지게 한다
+- **[임시]** 인트로 → 로그인 이동 — 지금은 버튼. 앱 준비(폰트·세션 확인)가 끝나고 최소 노출 시간이 지나면 자동으로 sign-in으로 넘어간다
+- **[미정]** 인트로 최소 노출 시간 — 2초 또는 3초
 - **[미정]** `profile/` 하위 페이지 — 리스트 항목이 확정되면 경로 생성
 
 ## 화면 사양
