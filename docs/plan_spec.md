@@ -58,63 +58,63 @@
 
 ## §5. 라우트 구조
 
-**[확정]** Expo Router 파일 기반 라우팅. 인증·온보딩 분기는 루트 `_layout.tsx`의 `Stack.Protected`가 담당한다.
+**[확정]** Expo Router 파일 기반 라우팅. 아래 트리는 **현재 코드 기준**이다. `(미구현)` 표시는 계획만 있고 파일이 없는 라우트.
 
 ```
 src/app/
-├── _layout.tsx                  # [Root Stack] SessionProvider · SplashScreenController(세션 로딩 끝나면 스플래시 숨김)
-│                                #   · Stack.Protected 3분기: 비로그인→(auth) / 로그인·온보딩X→(onboarding) / 로그인·온보딩O→(app)
-├── +not-found.tsx               # 존재하지 않는 경로 진입 시 화면
+├── _layout.tsx                  # [Root Stack] headerShown: false · 폰트 로딩 끝나면 스플래시 숨김 · DialogHost / ToastHost
+├── +not-found.tsx               # (미구현) 존재하지 않는 경로 진입 시 화면
 │
-├── (auth)/                      # ── 비로그인 영역 ──
-│   ├── _layout.tsx              # [Stack] headerShown: false · initialRouteName: 'intro'
-│   ├── intro.tsx                # 서비스 소개 인트로 — 로고만 보이는 스플래시면 라우트 없이 expo-splash-screen으로 대체
-│   └── sign-in.tsx              # 로그인 (카카오 / Apple) → guard가 홈 or 온보딩으로 자동 이동
+├── (auth)/                      # ── 비로그인 영역 (_layout 없음 → 루트 Stack) ──
+│   ├── intro.tsx                # 서비스 소개 인트로 → sign-in (replace)
+│   └── sign-in.tsx              # 로그인 (카카오 / Apple) → 항상 nickname
 │
-├── (onboarding)/                # ── 로그인 O · 온보딩 X ──
-│   ├── _layout.tsx              # [Stack] Stack 바깥에 Progress Stepper 헤더 고정(뒤로가기 버튼 포함)
+├── (onboarding)/                # ── 온보딩 (_layout 없음 → 루트 Stack. Progress Stepper는 화면마다 렌더) ──
 │   ├── nickname.tsx             # 1. 닉네임 입력
 │   ├── user-type.tsx            # 2. 직장인 / 학생 / 기타
-│   ├── commute-start.tsx        # 3. 출근 시작 시각
-│   ├── commute-duration.tsx     # 4. 출근 이동 시간
+│   ├── departure-time.tsx       # 3. 출근 시작 시각
+│   ├── travel-time.tsx          # 4. 출근 이동 시간
 │   ├── interests.tsx            # 5. 관심 카테고리 — 경제 / 테크 / 커리어 / 사회 / 글로벌 / 라이프 / 과학 / 문화 (복수 선택)
-│   ├── job.tsx                  # 6. 직군 선택
-│   ├── work-area.tsx            # 7. 근무지
-│   └── complete.tsx             # 8. 온보딩 완료 → hasOnboarded = true → guard가 홈으로 이동
+│   ├── job-group.tsx            # 6. 직군 선택
+│   ├── region.tsx               # 7. 근무지
+│   └── complete.tsx             # 온보딩 완료 → 홈 (replace)
 │
-└── (app)/                       # ── 로그인 O · 온보딩 O (메인) ──
-    ├── _layout.tsx              # [Stack]
+└── (app)/                       # ── 메인 ──
+    ├── _layout.tsx              # [Stack] 온보딩 미완료면 /intro로 Redirect (__DEV__에서는 통과)
     │
     ├── (tabs)/                  # ── 하단 탭 (탭바 보이는 화면) ──
-    │   ├── _layout.tsx          # [Tabs] 홈 / 보관함 / 마이 · 탭 아이콘·라벨·활성 색상
+    │   ├── _layout.tsx          # [Tabs] 홈 / 보관함 / 마이 · 커스텀 TabBar
     │   ├── index.tsx            # 홈
     │   ├── archive.tsx          # 보관함 — 기사 / 스몰토크 상단 탭
+    │   │                        #   · ?tab=article|smalltalk  처음 열 탭 (기본 article)
     │   └── my.tsx               # 마이 홈(나의 기록)
     │
     ├── notifications.tsx        # 알림
     ├── trending.tsx             # 지금 출근길에서 많이 봐요 — 전체보기
     │
     ├── smalltalk/
-    │   ├── index.tsx            # 스몰토크 목록 (홈 Editor's Pick 더보기 / 도착 화면 '스몰토크 확인하기' 공통 진입)
-    │   └── [id].tsx             # (필요 시) 스몰토크 상세
+    │   └── index.tsx            # 스몰토크 목록 (홈 Editor's Pick 더보기 / 도착 화면 '스몰토크 확인하기' 공통 진입)
     │
     ├── ride/                    # ── 뉴스 탑승 플로우 (_layout 없음 → (app) Stack에 직접 쌓임)
     │   ├── condition.tsx        # 탑승 준비 - 컨디션 선택 → select
-    │   ├── boarding-pass.tsx    # 탑승 준비 - 출발: BOARDING PASS
-    │   │                        #   · 다른 뉴스 더 탑승시키기 → select
     │   ├── select.tsx           # 탑승 준비 - 뉴스 탑승하기 (기사 고르기) → boarding-pass
+    │   │                        #   · ?extra=1  추가 탑승 모드 — 추가 기사 목록, 완료 시 back
+    │   ├── boarding-pass.tsx    # 탑승 준비 - 출발: BOARDING PASS → stop
+    │   │                        #   · 다른 뉴스 더 탑승시키기 → select?extra=1
     │   ├── stop.tsx             # 운행 - n/N번째 정거장: 기사 · 원문 보기(expo-web-browser), 정거장은 가로 스와이프
+    │   │                        #   · ?start=N  이어서 탑승할 때 몇 번째 정거장부터 열지 (0부터 셈, 3번째면 2) — 홈 '이어서 탑승하기'에서 전달
     │   └── arrival.tsx          # 도착 - 오늘도 해냈다!
+    │                            #   · ?readCount=N  운행 중 원문을 연 기사 수
     ├── quiz/
     │   ├── index.tsx            # 오늘의 퀴즈
-    │   └── result.tsx           # 퀴즈 종료
+    │   └── result.tsx           # (미구현) 퀴즈 종료
     │
     └── profile/                 # ── 마이 홈 프로필 아이콘에서 진입 (탭바 없음) ──
         └── index.tsx            # 프로필
 ```
 
+- **[임시]** 로그인·온보딩 분기 — 지금은 로그인 버튼이 항상 온보딩으로 보내고, 가드는 `(app)/_layout`의 `Redirect` 하나뿐이다. API 연동 때 세션(`SessionProvider`)과 `Stack.Protected`로 비로그인→`(auth)` / 온보딩 미완료→`(onboarding)` / 완료→`(app)` 분기를 도입한다
 - **[미정]** `(auth)/intro.tsx` — 로고만 보이는 스플래시면 라우트 없이 `expo-splash-screen`으로 대체
-- **[미정]** `smalltalk/[id].tsx` — 스몰토크 상세 화면 필요 여부
 - **[미정]** `profile/` 하위 페이지 — 리스트 항목이 확정되면 경로 생성
 
 ## 화면 사양
@@ -150,12 +150,12 @@ src/app/
 
 - **[확정]** 단일 선택 — 직장인 / 학생 / 기타
 
-### 3. 출근 시작 시각 (`commute-start.tsx`)
+### 3. 출근 시작 시각 (`departure-time.tsx`)
 
 - **[확정]** 타임 피커, 5분 단위
 - **[미정]** 선택 가능 범위 · 기본값
 
-### 4. 출근 이동 시간 (`commute-duration.tsx`)
+### 4. 출근 이동 시간 (`travel-time.tsx`)
 
 - **[확정]** 슬라이더, 3단계 — 5분 / 30분 / 90분
 
@@ -164,12 +164,12 @@ src/app/
 - **[확정]** 복수 선택 — 경제 / 테크 / 커리어 / 사회 / 글로벌 / 라이프 / 과학 / 문화
 - **[미정]** 최소 · 최대 선택 개수
 
-### 6. 직군 (`job.tsx`)
+### 6. 직군 (`job-group.tsx`)
 
 - **[확정]** 단일 선택
 - **[미정]** 선택지 목록
 
-### 7. 근무지 (`work-area.tsx`)
+### 7. 근무지 (`region.tsx`)
 
 - **[확정]** 세부 필터에서 지역을 복수 선택하며, 선택된 지역은 칩으로 표시된다
 - **[미정]** 필터 단계 구성 · 최대 선택 개수
