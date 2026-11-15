@@ -2,6 +2,8 @@
 description: 보안 규칙 (API 통신·환경변수 취급 시)
 paths:
   - 'src/apis/**'
+  - 'src/lib/api-client.ts'
+  - 'src/stores/auth-store.ts'
   - '.env*'
 ---
 
@@ -24,4 +26,7 @@ paths:
 
 ## 인증 정보
 
-- 인증 방식·토큰 저장 위치는 **미정**. 관련 구현 전에 사용자에게 먼저 확인하고, 저장 방식을 임의로 도입하지 말 것.
+- 인증: 소셜 로그인(`POST /auth/login`) → access · refresh 토큰. 401이면 `POST /auth/reissue`로 재발급
+- 토큰은 `expo-secure-store`에만 저장한다. AsyncStorage · Zustand persist 등 평문 저장소 금지 (Zustand `auth-store`는 메모리 상태만)
+- 토큰 · 개인정보를 `console.log` · 에러 메시지 · 토스트에 남기지 않는다
+- 로그아웃 · 재발급 실패 시 토큰 삭제 + `queryClient.clear()`로 캐시를 비운다 (이전 사용자 데이터가 남지 않게)

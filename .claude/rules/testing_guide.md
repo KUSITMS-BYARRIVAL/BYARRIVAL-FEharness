@@ -28,7 +28,29 @@ paths:
 - **파일명**: 대상 파일명 + `.test.ts(x)` (예: `use-debounce.test.ts`).
 - 구현 세부사항(내부 state, 훅 호출 순서)이 아니라 **실제 동작과 결과**를 검증한다.
 - `describe` / `it` 설명 문구는 **한국어**로 작성한다.
-- E2E 플로우는 루트 `.maestro/`에 kebab-case `.yml` (예: `.maestro/login-flow.yml`). 기능 흐름이 완성된 뒤에 추가한다.
+- E2E 플로우는 기능 흐름이 완성된 뒤에 추가한다. 작성 규칙은 아래 「Maestro」.
+
+## Maestro
+
+```
+.maestro/
+├── android-config.yml       # flows: ['flows/*', 'flows/android/*']
+├── ios-config.yml           # flows: ['flows/*', 'flows/ios/*']
+├── flows/
+│   ├── {도메인}-{기능}-flow.yml   # Android·iOS 공통 (예: home-trending-flow.yml)
+│   ├── android/             # 권한 팝업 · 시스템 UI처럼 플랫폼 차이가 있는 것만
+│   └── ios/
+└── subflows/
+    └── {동작}.yml           # 재사용 동작 (예: go-home.yml). 단독 실행 X
+```
+
+- Maestro는 하위 폴더를 자동 실행하지 않는다 — 플랫폼별 config의 `flows`에 경로를 적는다
+- `appId: com.byarrival.app`. 공통 준비는 플로우 맨 위 `onFlowStart`에 subflow로 연결한다
+- 요소는 기본적으로 `text`(화면 문구)로 찾고, `testID`를 붙인 요소만 `id`로 찾는다 (`testID` 형식은 `code_style.md`)
+- 소셜 로그인은 자동화할 수 없다 — 테스트 전 시뮬레이터에서 직접 로그인한 상태로 시작한다
+  - `clearState` 사용 금지 (토큰이 지워진다)
+  - 온보딩 테스트: 회원 탈퇴 → 직접 소셜 로그인 → 온보딩 플로우 실행 (온보딩을 수정했을 때만)
+- 실행: `maestro test .maestro --config .maestro/android-config.yml` (iOS는 `ios-config.yml`). 셀렉터 찾기는 `maestro studio`
 
 ## 금지
 

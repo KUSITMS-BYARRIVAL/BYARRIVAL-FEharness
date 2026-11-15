@@ -26,7 +26,7 @@ plan_spec · [screens/](../screens/)는 _현재 상태_(도메인 모델·데이
 
 | 다시 나올 질문 | 기록 |
 | --- | --- |
-| | |
+| API 서비스 · Query 훅을 어떤 단위로 나누나, 이 API는 어느 도메인 파일에 넣나, 쿼리 키를 한곳에 모아야 하지 않나 | [api_layer_structure.md](api_layer_structure.md) |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 

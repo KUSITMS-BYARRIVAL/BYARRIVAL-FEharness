@@ -35,6 +35,7 @@ Expo는 SDK마다 breaking change가 있다. Expo · EAS · React Native API를 
 - 스타일: NativeWind v4 (Tailwind 3) + `cn()` ([src/lib/cn.ts](src/lib/cn.ts)), 디자인 토큰은 `src/theme/`
 - 서버 상태: TanStack Query + Axios / 전역 상태: Zustand
 - 인앱 브라우저: `expo-web-browser` (기사 원문 보기)
+- 토큰 저장: `expo-secure-store` (미설치 — 로그인 연동 때 `npx expo install`)
 - 테스트: Jest (`jest-expo`) + React Native Testing Library / E2E: Maestro (미설치)
 - 품질: ESLint (`eslint-config-expo`) · Prettier · Husky + lint-staged
 - 패키지 매니저: npm / 빌드·배포: EAS
@@ -46,27 +47,25 @@ src/
 ├ app/          # 경로 연결 (Expo Router) — 라우트 파일만. 컴포넌트·훅·유틸 두지 않음
 ├ screens/      # {도메인}/ 화면 + {도메인}/_components/ 도메인 전용 · {도메인}/_constants.ts 도메인 상수, _components/ · _constants.ts 도메인 간 공용
 ├ components/   # 도메인을 모르는 공통 컴포넌트
-├ apis/         # 도메인별 API 함수
+├ apis/         # {도메인 코드}-service.ts 도메인별 서비스 객체
 ├ stores/       # Zustand 스토어
-├ hooks/        # Query 훅, 공통 커스텀 훅
-├ lib/          # 외부 라이브러리 설정, 감싼 코드 (cn, axios 등)
+├ hooks/        # queries/ GET 훅 · mutations/ 그 외 API 훅 (API 1개당 1개), 공통 커스텀 훅
+├ lib/          # 외부 라이브러리 설정, 감싼 코드 (cn, api-client, query-client)
 ├ utils/        # 직접 만든 유틸 함수 (formatDate 등)
 ├ theme/        # 디자인 토큰 (colors, radius, typography)
-├ mocks/        # API 연결 전 목데이터 ({도메인}.ts)
-└ types/        # 앱 전체 공통 타입
+├ mocks/        # API 연결 전 목데이터 ({도메인 코드}.ts)
+└ types/        # api.ts 공통 API 타입 · {도메인 코드}/ 요청·응답 타입, 앱 전체 공통 타입
 ```
 
-## 현재 단계: UT를 위한 UI 퍼블리싱
+## 현재 단계: 퍼블리싱 · API 연동 병렬
 
-TestFlight로 사용성 테스트(UT)를 하기 위한 퍼블리싱 단계. API 연결 단계로 넘어가면 이 섹션을 지운다.
+UT가 끝나고 출시용 화면 퍼블리싱과 API 연동을 함께 진행하는 단계. 모든 화면이 API로 연결되면 이 섹션을 지운다.
 
-- 전체 화면이 아니라 UT에 필요한 화면만 퍼블리싱한다. 범위는 [docs/plan_spec.md](docs/plan_spec.md) 「화면 사양」 표에 있는 화면
-- API 함수 · Query 훅은 만들지 않는다. 데이터는 `mocks/`
-- Zustand 스토어는 화면 간 공유 상태 · 전역 UI(모달 · 토스트)에만 쓴다. 서버 데이터는 넣지 않는다
+- 화면 범위는 [docs/plan_spec.md](docs/plan_spec.md) 「화면 사양」 표에 있는 화면
+- Swagger에 API가 있는 화면 → API 연동 ([docs/api_integration.md](docs/api_integration.md)) / 아직 없는 화면 → `mocks/`로 퍼블리싱하고 API가 나오면 교체
+- Zustand 스토어는 화면 간 공유 상태 · 전역 UI(모달 · 토스트) · 인증(`auth-store`)에만 쓴다. 서버 데이터는 넣지 않는다
 - 화면 안 UI 상태(선택한 칩, 입력값)는 `useState`로만 처리
-- 화면 이동(`router`)까지 연결한다
-- 세션·가드(`SessionProvider` · `Stack.Protected`) 없음
-- 앱 시작 → intro → sign-in → 로그인 버튼 누르면 항상 온보딩 → complete → 홈
+- 세션·가드(`Stack.Protected`)는 로그인 API 연동 때 도입한다. 그 전까지는 intro → sign-in → 로그인 버튼 누르면 항상 온보딩 → complete → 홈
 
 ## Expo 규칙
 
@@ -86,6 +85,7 @@ TestFlight로 사용성 테스트(UT)를 하기 위한 퍼블리싱 단계. API 
 
 - 새 기능 설계 · 도메인 판단 · 라우트 추가 시 → [docs/plan_spec.md](docs/plan_spec.md) 해당 섹션
 - 기술 선택·구조 결정의 근거가 필요할 때 → [docs/decisions/README.md](docs/decisions/README.md)의 「결정」 표를 훑고, 걸리는 항목의 파일만 읽을 것
+- API 코드를 처음 만들거나 화면을 mocks → API로 바꿀 때 → [docs/api_integration.md](docs/api_integration.md) (규칙은 `.claude/rules/api.md`가 자동 주입)
 - 화면 작업 시 → `docs/screens/{도메인}.md`만 (도메인 = `src/screens/` 폴더 이름. 예: 홈 화면 → `home.md`). plan_spec 전체를 읽지 말 것
 - UI 작성 · 스타일(색·글꼴·간격·둥글기) 수정 시 → [docs/design.md](docs/design.md)
 - Expo · RN API 사용 시 → 위 「Expo는 계속 바뀐다」의 문서 / 그 외 새로운·불확실한 라이브러리 API → context7 MCP

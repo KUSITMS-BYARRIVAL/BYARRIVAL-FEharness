@@ -34,19 +34,22 @@
 
 ### 도메인 코드 이름
 
-**[임시]** 목데이터(`mocks/{도메인}.ts`) 파일 이름용. API 명세 1.0의 기능 카테고리 기준이며, API 최종 확정 시 재검토 후 [확정]으로 바꾼다.
+**[확정]** API 코드(`apis/{코드}-service.ts` · `types/{코드}/` · 쿼리 키 첫 요소)와 목데이터(`mocks/{코드}.ts`)의 이름. 기능 카테고리 기준이며, **Swagger 태그 하나는 통째로 한 도메인에 속한다** (API마다 따로 나누지 않는다). 새 태그가 생기면 이 표에 먼저 배정한다.
 
-| 도메인 | 코드 이름 |
-| --- | --- |
-| 뉴스 이용 | `article` |
-| 스몰토크 | `smalltalk` |
-| 스크랩 | `scrap` |
-| 퀴즈 | `quiz` |
-| 홈·탑승 | `ride` |
-| 콘텐츠 탐색·기록 | `stats` |
-| 마이·설정 | `user` |
-| 인증 | `auth` |
-| 알림 | `notification` |
+| 도메인 | 코드 이름 | Swagger 태그 |
+| --- | --- | --- |
+| 인증 | `auth` | Auth |
+| 마이·설정 | `user` | User · Onboarding · Terms · Category |
+| 알림 | `notification` | Notification · Notification Setting · Device |
+| 홈·탑승 | `ride` | Route |
+| 퀴즈 | `quiz` | Quiz |
+| 스크랩 | `scrap` | Scrap |
+| 콘텐츠 탐색·기록 | `stats` | Stat |
+| 뉴스 이용 | `article` | (Swagger 미등록) |
+| 스몰토크 | `smalltalk` | (Swagger 미등록) |
+
+- **[확정]** 화면 폴더(`screens/{도메인}/`)는 라우트 기준, API 도메인은 이 표 기준이라 이름이 서로 다를 수 있다 (예: 온보딩 화면은 `screens/onboarding/`, API는 `user`)
+- **[확정]** 문서에서 API는 `METHOD 경로`로 부른다 — Swagger에서 그대로 검색된다. 예: `GET /routes/today` (오늘 탑승 상태 조회)
 
 ## §3. 데이터 모델
 
@@ -134,7 +137,8 @@ src/app/
 | `notifications` | [notifications.md](screens/notifications.md) | 알림 |
 
 - **[확정]** 하단 탭(홈 · 보관함 · 마이)은 탭바가 보이는 화면 묶음. 탭을 눌러 서로 이동한다
-- **[임시]** 지금은 UT를 위한 UI 퍼블리싱 범위의 화면만 작성한다. 나머지 화면은 범위가 정해지면 `docs/screens/{도메인}.md`를 추가하고 위 표에 한 줄 추가한다
+- 새 화면은 `docs/screens/{도메인}.md`를 추가하고 위 표에 한 줄 추가한다
+- 각 화면 사양에는 그 화면이 쓰는 API를 `METHOD 경로`로 적는다 (Swagger 미등록이면 "미등록 — mocks")
 
 ---
 
