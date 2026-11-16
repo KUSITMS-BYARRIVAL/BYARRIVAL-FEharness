@@ -36,7 +36,7 @@ Expo는 SDK마다 breaking change가 있다. Expo · EAS · React Native API를 
 - 서버 상태: TanStack Query + Axios / 전역 상태: Zustand
 - 인앱 브라우저: `expo-web-browser` (기사 원문 보기)
 - 토큰 저장: `expo-secure-store` (미설치 — 로그인 연동 때 `npx expo install`)
-- 테스트: Jest (`jest-expo`) + React Native Testing Library / E2E: Maestro (미설치)
+- 테스트: Jest (`jest-expo`) + React Native Testing Library / E2E: Maestro (레포 의존성 아님 — 각자 Mac에 설치, testing_guide)
 - 품질: ESLint (`eslint-config-expo`) · Prettier · Husky + lint-staged
 - 패키지 매니저: npm / 빌드·배포: EAS
 
@@ -104,7 +104,7 @@ UT가 끝나고 출시용 화면 퍼블리싱과 API 연동을 함께 진행하�
 - 작업 완료 선언 전 반드시: `npm run lint` · `npm run typecheck` (CI `pr-check.yml`과 동일)
 - 포맷: `npm run format:check` / 의존성·설정 진단: `npx expo-doctor` (SDK와 안 맞는 버전은 `npx expo install --fix`)
 - 단위 테스트: `npm test` (Jest) — 대상 파일과 같은 폴더의 `__tests__/`에 co-location, `app/` 내부 제외. 자세한 규칙은 [testing_guide.md](.claude/rules/testing_guide.md)
-- E2E: Maestro, 루트 `.maestro/` — 사용자가 요청할 때만 작성
+- E2E: Maestro, 루트 `.maestro/` — API 연동을 마친 화면은 `/e2e`로 작성 · 실행
 - 빌드: 로컬 빌드 없음 — EAS (`npx eas-cli@latest build`)
 - 장시간 명령(`npm test` / `npm run lint` / `npm run typecheck`)은 `run_in_background: true`로 실행
 
@@ -114,6 +114,7 @@ UT가 끝나고 출시용 화면 퍼블리싱과 API 연동을 함께 진행하�
 
 - `src/components/`·`src/hooks/`·`src/stores/`·`src/utils/`·`src/lib/`·`src/screens/**/_components/` 변경에 대응 테스트가 없으면 턴 종료 시 `/test` 지시 (세션당 1회)
 - `src/apis/`·인증·`.env` 변경 시 턴 종료 시 `/security-review` 지시 (세션당 1회)
+- API 연동 화면(`src/screens/{도메인}/{화면}.tsx`가 `@/hooks/queries`·`mutations`를 import)을 바꿨는데 `.maestro/flows/{도메인}-*-flow.yml`이 없으면 턴 종료 시 `/e2e` 지시 (세션당 1회)
 - `/quality-review` 없이 `gh pr create`·`/pr` 실행 시 **차단**
 
 ## 영구 금지

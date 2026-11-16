@@ -16,7 +16,9 @@ paths:
 - **Jest** (`jest-expo` 프리셋) — 단위 테스트. 설정은 `package.json`의 `jest` 블록. 실행은 `npm test`.
   - `describe` / `it` / `expect` / `jest`는 import 없이 쓴다.
 - **React Native Testing Library** (`@testing-library/react-native`) — 컴포넌트 렌더 테스트. API는 설치된 버전 문서를 확인할 것.
-- **Maestro** — E2E 전용. Jest로 E2E 작성 금지. (아직 미설치 — 처음 도입할 때 사용자와 함께 세팅)
+- **Maestro** — E2E 전용. Jest로 E2E 작성 금지. 레포 의존성(`package.json`)이 아니라 각자 Mac에 설치한다
+  - Java 17+: `brew install openjdk@17` 후 `~/.zshrc`에 `export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"`
+  - Maestro: `curl -Ls "https://get.maestro.mobile.dev" | bash` → 새 셸에서 `maestro --version`
 
 ## 작성 규칙
 
@@ -28,7 +30,7 @@ paths:
 - **파일명**: 대상 파일명 + `.test.ts(x)` (예: `use-debounce.test.ts`).
 - 구현 세부사항(내부 state, 훅 호출 순서)이 아니라 **실제 동작과 결과**를 검증한다.
 - `describe` / `it` 설명 문구는 **한국어**로 작성한다.
-- E2E 플로우는 기능 흐름이 완성된 뒤에 추가한다. 작성 규칙은 아래 「Maestro」.
+- E2E 플로우는 API 연동을 마친 화면에 `/e2e`로 추가한다 (리뷰 게이트가 지시한다). 작성 규칙은 아래 「Maestro」.
 
 ## Maestro
 
@@ -44,6 +46,7 @@ paths:
     └── {동작}.yml           # 재사용 동작 (예: go-home.yml). 단독 실행 X
 ```
 
+- 파일명의 `{도메인}`은 `src/screens/` 폴더 이름이다 (예: `ride/condition.tsx` → `ride-condition-flow.yml`). 리뷰 게이트가 이 이름으로 플로우를 찾는다
 - Maestro는 하위 폴더를 자동 실행하지 않는다 — 플랫폼별 config의 `flows`에 경로를 적는다
 - `appId: com.byarrival.app`. 공통 준비는 플로우 맨 위 `onFlowStart`에 subflow로 연결한다
 - 요소는 기본적으로 `text`(화면 문구)로 찾고, `testID`를 붙인 요소만 `id`로 찾는다 (`testID` 형식은 `code_style.md`)
@@ -54,7 +57,7 @@ paths:
 
 ## 금지
 
-- 실제 백엔드 호출 금지. API 모킹 방식은 **미정** — 모킹이 필요하면 사용자에게 먼저 확인.
+- 단위 테스트에서 실제 백엔드 호출 금지 (E2E는 실제 서버를 쓴다). API 모킹 방식은 **미정** — 모킹이 필요하면 사용자에게 먼저 확인.
 - `Date` / `Math.random` 직접 사용 금지 — `jest.useFakeTimers()` 또는 시드 고정.
 - 테스트 안에 `console.log` 잔존 금지.
 - `__tests__/` 밖에 단위 테스트 파일 생성 금지.
