@@ -61,7 +61,7 @@ paths:
 
 - **40줄 초과** 시 분리 검토 (JSX 포함 시 60줄까지 허용).
 - 분리 기준은 "한 함수 = 한 책임". 단순히 줄 수를 줄이려고 의미 없는 헬퍼를 만들지 말 것.
-- 화면 컴포넌트 본문이 길어지면 도메인 로직을 같은 폴더 내 `helpers.ts`로 추출.
+- 화면 컴포넌트 본문이 길어지면 도메인 로직을 **쓰는 파일과 같은 폴더**의 `helpers.ts`로 추출 (예: `_components/` 안의 카드들이 쓰면 `_components/helpers.ts`).
 
 ## 파일·폴더 구조
 
@@ -72,6 +72,7 @@ paths:
   - 조회 훅을 쓰는 화면은 4가지 상태를 처리한다: 로딩(`isPending`) · 에러(`isError`, 다시 시도 = `refetch`) · 빈 데이터 · 정상. 각 상태의 모양은 디자인을 따른다
   - mutation 실패는 전역 기본 토스트가 뜬다. 다른 모양이 필요하면(예: 닉네임 중복 → 입력창 아래 문구) 훅 호출에 `meta: { skipToast: true }`를 넣고 화면에서 `error.message`로 직접 표시한다
   - 서버에서 오지 않는 고정 문구·선택지(예: 컨디션 단계, 온보딩 단계 수)는 `screens/{도메인}/_constants.ts`에 co-location한다. 여러 도메인이 같이 쓰면 `screens/_constants.ts` (예: 사용자 유형별 문구 `COMMUTE_WORDS`)
+  - `screens/{도메인}/` 바로 아래에서 화면이 아닌 파일 · 폴더는 `_` 접두사를 붙인다 (`_components/`, `_constants.ts`). `_constants.ts`에 넣기엔 큰 고정 데이터는 같은 위치에 `_{이름}.ts`로 따로 둔다 (예: 시/도 · 시/군/구 목록 `onboarding/_regions.ts`)
   - 컴포넌트 배치 기준:
 
     | 상황 | 위치 |
