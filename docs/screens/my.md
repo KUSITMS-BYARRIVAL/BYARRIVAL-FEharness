@@ -39,5 +39,6 @@
 
 ## 미정
 
-- **[미정]** 컨디션 기록 카드(`GET /stats/conditions`) — 넣을 예정이지만 시점 · 위치 미정. 컴포넌트(`my/_components/condition-card.tsx`)는 만들어 뒀다
+- **[미정]** 컨디션 기록 카드(`GET /stats/conditions`) — 넣을 예정이지만 시점 · 위치 미정. 컴포넌트(`my/_components/condition-card.tsx`)는 만들어 뒀다. 문구 기간도 미정 — API는 이번 달 최다(`monthTopCondition`)만 주고, 올해 최다는 `yearCounts`로 앱에서 계산해야 한다
+- **[미정]** 최근 저장한 기사의 카테고리 칩 색 — API는 `categoryId` · `categoryName`만 준다. id → 칩 키 매핑표를 만들려면 id가 고정인지와 `GET /categories` 실제 목록 — 백엔드 확인
 - **[미정]** 데이터가 없을 때 화면 — API가 `empty: true`를 준다 (summary: Empty UI, weekly: 초기 안내)

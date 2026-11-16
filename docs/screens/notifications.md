@@ -42,3 +42,14 @@
 - **[임시]** `SERVICE_NOTICE` — 공지사항 페이지가 없어 홈으로 이동한다
 - **[임시]** `ROUTE_READY` — 탑승권(`ride/boarding-pass`)으로 이동. 지난 노선이면 홈 + 토스트로 보내는 처리는 하지 않는다
 - **[임시]** 빈 화면('아직 받은 알림이 없어요' + [알림 설정하기]) · 로딩(스켈레톤 3줄) · 에러(인라인 에러 + [다시 시도])는 API 연결 후 구현한다
+
+## 푸시 알림
+
+사용 API: `PUT` · `DELETE /devices` · `PUT /users/me/notification-permission` · `POST /notifications/test`(개발 · QA용)
+
+- 아직 설정 없음 — `expo-notifications` · Firebase · `app.json` 플러그인 · development build가 필요하다
+- **[확정]** 기기 토큰은 로그인 직후 · 앱 실행 시 · 토큰이 바뀔 때 `PUT /devices`로 등록한다 (같은 토큰을 다시 보내도 된다)
+- **[미정]** iOS 토큰 종류 — `PUT /devices`는 `fcmToken`을 받는데, `expo-notifications`가 iOS에서 주는 기기 토큰은 APNs 토큰이다 (SDK 58 문서로 재확인할 것). iOS도 FCM 토큰이어야 하는지 — 백엔드 확인
+- **[미정]** 알림 권한을 요청하는 시점 (온보딩 끝 / 첫 탑승 후 등) — 기획 확인
+- **[미정]** 로그인 담당과 분담 — 로그인 직후 토큰 등록 호출, 로그아웃 시 `fcmToken` 전달(`POST /auth/logout`)
+- **[미정]** Firebase 프로젝트 · Apple 개발자 계정(APNs 키) 관리 주체 — 팀 확인
