@@ -23,3 +23,4 @@
 - **[확정]** 소셜 로그인 창을 닫으면 아무 안내 없이 머문다. SDK 오류는 토스트, 서버 오류(`SOCIAL_AUTH_FAILED` 등)는 서버 문구로 토스트
 - **[미정]** 약관 화면 — 라우트 · 디자인 없음 (`GET /terms` · `POST /terms/agreements`)
 - **[확정]** 온보딩 중간에 나갔다가 다시 로그인하면 저장된 값으로 이어서 진행한다 (`GET /users/me/onboarding`)
+- **[임시]** 개발 빌드(`__DEV__`) 전용 DEV 토큰 로그인 버튼 (`_components/dev-token-login.tsx`, 화면 오른쪽 아래) — 소셜 로그인 없이 백엔드에서 받은 access · refresh token을 붙여넣어 로그인한다. 소셜 로그인이 시뮬레이터에서 동작하거나 테스트 로그인 API가 생기면 **출시 전 삭제** (컴포넌트 · `sign-in.tsx`의 `{__DEV__ && <DevTokenLogin />}` · 테스트)
