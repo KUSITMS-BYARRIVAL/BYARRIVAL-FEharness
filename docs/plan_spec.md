@@ -57,7 +57,12 @@
 
 ## §4. 인증/세션 모델
 
-**[미정]**
+- **[확정]** 세션 원본은 `stores/auth-store.ts` — 토큰(access · refresh) · 온보딩 완료 여부. 둘 다 SecureStore에 저장하고, 스토어는 메모리 사본 (persist 금지)
+- **[확정]** 앱 시작 시 `restoreSession()`이 SecureStore를 읽을 때까지 스플래시를 유지한다. 네트워크 없이 분기한다 (형식이 깨졌거나 읽기 실패 → 비로그인)
+- **[확정]** 로그인 응답(`onboardingCompleted`)으로 세션 시작, 온보딩 완료 시 완료로 저장, 로그아웃 · 탈퇴 · 재발급 실패 시 토큰 · 쿼리 캐시 · 온보딩 초안을 모두 비운다
+- **[확정]** 화면 분기는 루트 `_layout`의 `Stack.Protected` — 비로그인 → `(auth)` / 온보딩 전 → `(onboarding)` / 완료 → `(app)`. 그룹이 닫히면 `redirectTo`로 각각 `/intro` · `/nickname` · `/`
+  - `redirectTo`를 지정하지 않으면 루트 첫 화면 `/`(홈 그룹 안)로 가서, 홈이 아직 닫혀 있으면 Unmatched Route가 된다
+- **[임시]** 약관 미동의(`termsAgreed: false`)도 온보딩으로 보낸다 — 약관 화면이 생기면 그룹 추가
 
 ## §5. 라우트 구조
 
@@ -65,14 +70,14 @@
 
 ```
 src/app/
-├── _layout.tsx                  # [Root Stack] headerShown: false · 폰트 로딩 끝나면 스플래시 숨김 · DialogHost / ToastHost
+├── _layout.tsx                  # [Root Stack] 폰트 로딩 · 세션 복원 끝나면 스플래시 숨김 · Stack.Protected 가드(§4) · DialogHost / ToastHost
 ├── +not-found.tsx               # (미구현) 존재하지 않는 경로 진입 시 화면
 │
-├── (auth)/                      # ── 비로그인 영역 (_layout 없음 → 루트 Stack) ──
+├── (auth)/                      # ── 비로그인 영역 (_layout: 진입 화면 intro) ──
 │   ├── intro.tsx                # 서비스 소개 인트로 (스플래시 대신 보여주는 화면) → sign-in (replace)
 │   └── sign-in.tsx              # 로그인 (카카오 / Apple) → 항상 nickname
 │
-├── (onboarding)/                # ── 온보딩 (_layout 없음 → 루트 Stack. Progress Stepper는 화면마다 렌더) ──
+├── (onboarding)/                # ── 온보딩 (_layout: 진입 화면 nickname. Progress Stepper는 화면마다 렌더) ──
 │   ├── nickname.tsx             # 1. 닉네임 입력
 │   ├── user-type.tsx            # 2. 직장인 / 학생 / 기타
 │   ├── departure-time.tsx       # 3. 출근 시작 시각
@@ -83,7 +88,7 @@ src/app/
 │   └── complete.tsx             # 온보딩 완료 → 홈 (replace)
 │
 └── (app)/                       # ── 메인 ──
-    ├── _layout.tsx              # [Stack] 온보딩 미완료면 /intro로 Redirect (__DEV__에서는 통과)
+    ├── _layout.tsx              # [Stack] 진입 화면 (tabs). 접근은 루트 가드가 정한다
     │
     ├── (tabs)/                  # ── 하단 탭 (탭바 보이는 화면) ──
     │   ├── _layout.tsx          # [Tabs] 홈 / 보관함 / 마이 · 커스텀 TabBar
@@ -116,7 +121,7 @@ src/app/
         └── index.tsx            # 프로필
 ```
 
-- **[임시]** 로그인·온보딩 분기 — 지금은 로그인 버튼이 항상 온보딩으로 보내고, 가드는 `(app)/_layout`의 `Redirect` 하나뿐이다. API 연동 때 세션(`SessionProvider`)과 `Stack.Protected`로 비로그인→`(auth)` / 온보딩 미완료→`(onboarding)` / 완료→`(app)` 분기를 도입한다
+- **[확정]** 로그인 · 온보딩 분기 — §4 세션 · `Stack.Protected` 가드. 개발 모드에서도 우회하지 않는다 (테스트는 로그인 화면의 DEV 토큰 로그인)
 - **[확정]** `(auth)/intro.tsx` — 스플래시 역할을 하는 인트로 화면. 라우트로 유지한다
   - 앱 실행 직후 JS가 뜨기 전에는 OS 기본 스플래시(`app.json`의 이미지·배경색)가 반드시 보인다. 이 스플래시를 인트로 첫 화면과 같은 배경·로고로 맞춰 하나의 화면처럼 이어지게 한다
 - **[임시]** 인트로 → 로그인 이동 — 지금은 버튼. 앱 준비(폰트·세션 확인)가 끝나고 최소 노출 시간이 지나면 자동으로 sign-in으로 넘어간다
