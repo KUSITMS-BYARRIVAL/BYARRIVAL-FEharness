@@ -141,6 +141,7 @@ src/app/
 | `profile` | [profile.md](screens/profile.md) | 마이 — 프로필 설정 · 로그아웃 · 탈퇴 |
 | `archive` | [archive.md](screens/archive.md) | 보관함 |
 | `ride` | [ride.md](screens/ride.md) | 컨디션 선택 · 뉴스 탑승하기 · 탑승권 · 정거장 · 도착 |
+| `quiz` | [quiz.md](screens/quiz.md) | 오늘의 퀴즈 · 결과 |
 | `notifications` | [notifications.md](screens/notifications.md) | 알림 |
 
 - **[확정]** 하단 탭(홈 · 보관함 · 마이)은 탭바가 보이는 화면 묶음. 탭을 눌러 서로 이동한다
