@@ -59,10 +59,10 @@
 
 - **[확정]** 세션 원본은 `stores/auth-store.ts` — 토큰(access · refresh) · 온보딩 완료 여부. 둘 다 SecureStore에 저장하고, 스토어는 메모리 사본 (persist 금지)
 - **[확정]** 앱 시작 시 `restoreSession()`이 SecureStore를 읽을 때까지 스플래시를 유지한다. 네트워크 없이 분기한다 (형식이 깨졌거나 읽기 실패 → 비로그인)
-- **[확정]** 로그인 응답(`onboardingCompleted`)으로 세션 시작, 온보딩 완료 시 완료로 저장, 로그아웃 · 탈퇴 · 재발급 실패 시 토큰 · 쿼리 캐시 · 온보딩 초안을 모두 비운다
-- **[확정]** 화면 분기는 루트 `_layout`의 `Stack.Protected` — 비로그인 → `(auth)` / 온보딩 전 → `(onboarding)` / 완료 → `(app)`. 그룹이 닫히면 `redirectTo`로 각각 `/intro` · `/nickname` · `/`
+- **[확정]** 로그인 응답(`onboardingCompleted` · `termsAgreed`)으로 세션 시작, 온보딩 완료 시 완료로 저장, 로그아웃 · 탈퇴 · 재발급 실패 시 토큰 · 쿼리 캐시 · 온보딩 초안을 모두 비운다
+- **[확정]** 화면 분기는 루트 `_layout`의 `Stack.Protected` — 비로그인 → `(auth)` / 온보딩 전 → `(onboarding)` / 완료 → `(app)`. 그룹이 닫히면 `redirectTo`로 각각 `/intro` · `/terms`(약관 미동의) 또는 `/nickname` · `/`
   - `redirectTo`를 지정하지 않으면 루트 첫 화면 `/`(홈 그룹 안)로 가서, 홈이 아직 닫혀 있으면 Unmatched Route가 된다
-- **[임시]** 약관 미동의(`termsAgreed: false`)도 온보딩으로 보낸다 — 약관 화면이 생기면 그룹 추가
+- **[확정]** 약관 동의 여부도 SecureStore에 저장한다. 약관 화면 전에 만든 세션(값 없음)은 동의한 것으로 본다
 
 ## §5. 라우트 구조
 
