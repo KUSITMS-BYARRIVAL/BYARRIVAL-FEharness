@@ -12,13 +12,14 @@
 
 ## 프로필 (`profile.tsx`)
 
-사용 API: `GET /users/me` · `GET /categories` · `POST /auth/logout` · `DELETE /users/me`
+사용 API: `GET /users/me` · `GET /categories` · `PUT` · `DELETE /users/me/profile-image` · `POST /auth/logout` · `DELETE /users/me`
 
 - **[확정]** 닉네임 · 이동 상황 · 직군 · 근무 지역 · 관심 카테고리를 내 정보로 보여준다
 - **[확정]** 로그아웃 · 회원 탈퇴는 확인 다이얼로그 후 실행하고 로그인 화면으로 (replace). 로그아웃은 서버 요청이 실패해도 기기 세션을 비운다
 - **[확정]** 세션을 비울 때 토큰 · 쿼리 캐시 · 온보딩 초안을 모두 지운다
 - **[임시]** 회원 탈퇴 진입점은 시안이 없어 기타 섹션 마지막 줄. 탈퇴해도 6개월 안에 같은 계정으로 로그인하면 복원된다 (서버 정책)
-- **[미정]** 닉네임 수정 · 프로필 사진(`PUT` · `DELETE /users/me/profile-image`) · 알림·위젯 · 고객센터 · 개인정보 처리방침 — 시안 없음
+- **[임시]** 프로필 사진: 사진을 누르면 시트에서 '앨범에서 선택'(정사각형 자르기, `expo-image-picker`) · '기본 이미지로 변경'(사진 있을 때만). `PUT` · `DELETE /users/me/profile-image`, 성공 응답으로 내 정보 갱신. 시안이 나오면 교체
+- **[미정]** 닉네임 수정 · 알림·위젯 · 고객센터 · 개인정보 처리방침 — 시안 없음
 
 ## 이동 상황 (`user-type.tsx`)
 
