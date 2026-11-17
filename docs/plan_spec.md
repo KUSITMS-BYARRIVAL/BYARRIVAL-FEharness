@@ -133,6 +133,7 @@ src/app/
 | `onboarding` | [onboarding.md](screens/onboarding.md) | 온보딩 7단계 · 최종 확인 |
 | `home` | [home.md](screens/home.md) | 홈 |
 | `my` | [my.md](screens/my.md) | 마이 — 나의 기록 |
+| `profile` | [profile.md](screens/profile.md) | 마이 — 프로필 설정 · 로그아웃 · 탈퇴 |
 | `archive` | [archive.md](screens/archive.md) | 보관함 |
 | `ride` | [ride.md](screens/ride.md) | 컨디션 선택 · 뉴스 탑승하기 · 탑승권 · 정거장 · 도착 |
 | `notifications` | [notifications.md](screens/notifications.md) | 알림 |
