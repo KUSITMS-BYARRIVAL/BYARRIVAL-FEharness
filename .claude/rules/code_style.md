@@ -69,10 +69,11 @@ paths:
 
 - **`app/`**: 라우트 파일만. `screens/`의 화면을 import해 렌더링만 하고 UI·비즈니스 로직 작성 금지. `_layout.tsx`는 네비게이터 정의
 - **`screens/{도메인}/`**: 화면 컴포넌트 `{화면}.tsx` (예: `ride/condition.tsx`). 도메인 단위는 [plan_spec.md](../../docs/plan_spec.md) §5 라우트 구조를 따른다. HTTP 요청은 반드시 `hooks`를 통한다
-  - 조회 훅을 쓰는 화면은 4가지 상태를 처리한다: 로딩(`isPending`) · 에러(`isError`, 다시 시도 = `refetch`) · 빈 데이터 · 정상. 각 상태의 모양은 디자인을 따른다
-  - mutation 실패는 전역 기본 토스트가 뜬다. 다른 모양이 필요하면(예: 닉네임 중복 → 입력창 아래 문구) 훅 호출에 `meta: { skipToast: true }`를 넣고 화면에서 `error.message`로 직접 표시한다
+  - 조회 훅을 쓰는 화면은 4가지 상태를 처리한다: 로딩(`isPending`) · 에러(지금은 전역 토스트, 에러 화면 디자인이 나오면 `isError` · 다시 시도 = `refetch`) · 빈 데이터 · 정상. 각 상태의 모양은 디자인을 따른다
+  - 조회 · mutation 실패는 전역 기본 토스트가 뜬다. 다른 모양이 필요하면(예: 닉네임 중복 → 입력창 아래 문구) 훅 호출에 `meta: { skipToast: true }`를 넣고 화면에서 `error.message`로 직접 표시한다
   - 서버에서 오지 않는 고정 문구·선택지(예: 컨디션 단계, 온보딩 단계 수)는 `screens/{도메인}/_constants.ts`에 co-location한다. 여러 도메인이 같이 쓰면 `screens/_constants.ts` (예: 사용자 유형별 문구 `COMMUTE_WORDS`)
   - `screens/{도메인}/` 바로 아래에서 화면이 아닌 파일 · 폴더는 `_` 접두사를 붙인다 (`_components/`, `_constants.ts`). `_constants.ts`에 넣기엔 큰 고정 데이터는 같은 위치에 `_{이름}.ts`로 따로 둔다 (예: 시/도 · 시/군/구 목록 `onboarding/_regions.ts`)
+  - `screens/_constants.ts` 등 화면 쪽 값을 쓰는 훅은 `hooks/`(screens import 금지)가 아니라 `screens/_hooks/`에 둔다 (예: `use-commute-words.ts`). 한 도메인만 쓰면 `screens/{도메인}/_hooks/`
   - 컴포넌트 배치 기준:
 
     | 상황 | 위치 |

@@ -48,16 +48,21 @@ paths:
 
 - 파일명의 `{도메인}`은 `src/screens/` 폴더 이름이다 (예: `ride/condition.tsx` → `ride-condition-flow.yml`). 리뷰 게이트가 이 이름으로 플로우를 찾는다
 - Maestro는 하위 폴더를 자동 실행하지 않는다 — 플랫폼별 config의 `flows`에 경로를 적는다
-- `appId: com.byarrival.app`. 공통 준비는 플로우 맨 위 `onFlowStart`에 subflow로 연결한다
+- Expo Go로만 확인한다 (빌드 금지 — EAS 빌드 횟수 제한) — `appId: "${maestro.platform == 'android' ? 'host.exp.exponent' : 'host.exp.Exponent'}"` (iOS·Android Expo Go 앱 ID 대소문자가 다름, `:` 때문에 따옴표 필수), `subflows/go-home.yml`이 `openLink: exp://127.0.0.1:8081`로 Metro에 붙는다. 실행 전 `npx expo start`를 켜 둔다
+- 공통 준비는 플로우 맨 위 `onFlowStart`에 subflow로 연결한다
 - 요소는 기본적으로 `text`(화면 문구)로 찾고, `testID`를 붙인 요소만 `id`로 찾는다 (`testID` 형식은 `code_style.md`)
 - 소셜 로그인은 자동화할 수 없다 — 테스트 전 시뮬레이터에서 직접 로그인한 상태로 시작한다
   - `clearState` 사용 금지 (토큰이 지워진다)
   - 온보딩 테스트: 회원 탈퇴 → 직접 소셜 로그인 → 온보딩 플로우 실행 (온보딩을 수정했을 때만)
 - 실행: `maestro test .maestro --config .maestro/android-config.yml` (iOS는 `ios-config.yml`). 셀렉터 찾기는 `maestro studio`
+- Expo Go 주의
+  - 탭 바 뒤에 가려진 요소도 '보인다'로 판단한다 → 화면 아래쪽 요소를 누를 땐 `scrollUntilVisible`에 `centerElement: true`
+  - 실패하면 `~/.maestro/tests/<시각>/`의 스크린샷 · `screen-hierarchy`부터 본다
 
 ## 금지
 
-- 단위 테스트에서 실제 백엔드 호출 금지 (E2E는 실제 서버를 쓴다). API 모킹 방식은 **미정** — 모킹이 필요하면 사용자에게 먼저 확인.
+- 단위 테스트에서 실제 백엔드 호출 금지 (E2E는 실제 서버를 쓴다).
+- Query 훅(`hooks/queries` · `mutations`)은 단위 테스트 안 함 — E2E로 확인.
 - `Date` / `Math.random` 직접 사용 금지 — `jest.useFakeTimers()` 또는 시드 고정.
 - 테스트 안에 `console.log` 잔존 금지.
 - `__tests__/` 밖에 단위 테스트 파일 생성 금지.

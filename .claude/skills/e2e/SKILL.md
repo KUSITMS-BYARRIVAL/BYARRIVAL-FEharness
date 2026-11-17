@@ -18,8 +18,8 @@ description: E2E(Maestro) 플로우 작성 · 실행. API 연동을 마친 화�
 - 화면 사양: `docs/screens/{도메인}.md` (도메인 = `src/screens/` 폴더 이름)
 - 플로우 경로: `.maestro/flows/{도메인}-{기능}-flow.yml` — 이 이름이어야 리뷰 게이트 훅(`stop-review-gate`)이 E2E로 인정한다
 - 기본 설정 파일: `.maestro/android-config.yml` · `.maestro/ios-config.yml` · `.maestro/subflows/go-home.yml`
-- appId: `com.byarrival.app`
-- 실행 명령: `maestro test .maestro/flows/<작성한 파일>` (작성한 플로우만)
+- appId: iOS `host.exp.Exponent` · Android `host.exp.exponent` — `maestro.platform`으로 분기 (Expo Go — 빌드 없이 실행. testing_guide 「Maestro」)
+- 실행 명령: `maestro test .maestro/flows/<작성한 파일>` (작성한 플로우만, Metro가 켜져 있어야 함)
 
 ## 절차
 
@@ -40,11 +40,12 @@ description: E2E(Maestro) 플로우 작성 · 실행. API 연동을 마친 화�
 
 5. **실행 환경 확인** (읽기 전용 명령만)
    - `maestro --version`
-   - iOS: `xcrun simctl list devices booted` · `xcrun simctl get_app_container booted com.byarrival.app` / Android: `adb devices`
+   - iOS: `xcrun simctl list devices booted` · `xcrun simctl get_app_container booted host.exp.Exponent` / Android: `adb devices` · `adb shell pm path host.exp.exponent`
    - 하나라도 없으면 실행하지 않는다. 작성한 파일은 두고, 무엇을 준비해야 하는지만 안내하고 종료 (Maestro 설치는 testing_guide, 소셜 로그인은 시뮬레이터에서 직접).
 
 6. **실행**
-   - 위 "실행 명령"을 실행한다.
+   - Metro가 꺼져 있으면(`curl -s localhost:8081/status`) `npx expo start`를 `run_in_background`로 켠다.
+   - 위 "실행 명령"을 실행한다. 끝나면 직접 켠 Metro는 끈다.
 
 7. **결과**
    - 통과: 통과한 플로우 이름만 한 줄로 출력.
@@ -67,5 +68,6 @@ description: E2E(Maestro) 플로우 작성 · 실행. API 연동을 마친 화�
 
 - 사용자 승인 없이 파일 작성 금지.
 - `clearState` 사용 금지 (토큰이 지워진다).
+- E2E를 위한 빌드(EAS · `expo run:*`) 실행 · 안내 금지 (EAS 빌드 횟수 제한) — Expo Go로 실행한다.
 - 실패 상태로 완료 선언 금지.
 - 관련 없는 파일 수정 금지.
