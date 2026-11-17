@@ -46,7 +46,7 @@
 | 스크랩 | `scrap` | Scrap |
 | 콘텐츠 탐색·기록 | `stats` | Stat |
 | 뉴스 이용 | `article` | (Swagger 미등록) |
-| 스몰토크 | `smalltalk` | (Swagger 미등록) |
+| 스몰토크 | `smalltalk` | Smalltalk |
 
 - **[확정]** 화면 폴더(`screens/{도메인}/`)는 라우트 기준, API 도메인은 이 표 기준이라 이름이 서로 다를 수 있다 (예: 온보딩 화면은 `screens/onboarding/`, API는 `user`)
 - **[확정]** 문서에서 API는 `METHOD 경로`로 부른다 — Swagger에서 그대로 검색된다. 예: `GET /routes/today` (오늘 탑승 상태 조회)
