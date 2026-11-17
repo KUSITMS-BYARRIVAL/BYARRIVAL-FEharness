@@ -4,7 +4,7 @@
 
 위에서부터 아래 영역으로 구성된다.
 
-사용 API: `GET /stats/summary` · `GET /stats/streak` · `GET /stats/calendar` · `GET /stats/weekly` · `GET /scraps`
+사용 API: `GET /users/me` · `GET /stats/summary` (`period` ALL · MONTH · YEAR) · `GET /stats/streak` · `GET /stats/calendar` · `GET /stats/weekly` · `GET /scraps`
 
 - **[확정]** 사용자 유형에 따라 '출근'이 '등교 · 이동'으로 바뀐다 (`COMMUTE_WORDS`)
 
@@ -12,7 +12,7 @@
 
 - **[확정]** 헤더 — '나의 기록' · 프로필 아이콘 (→ 프로필 `profile/`)
 - **[확정]** '총 N H' 칩(누적 이용 시간, `period=ALL`) · '이번 달, N시간 N분을 채웠어요'(`period=MONTH`) · '그냥 지나갈 수 있었던 {출근} 시간이 N개의 이야기로 채워졌어요.'(이번 달 읽은 기사 수) · 기차 일러스트
-- **[임시]** 지금 코드는 '출근 시간이'로 고정이다
+- **[확정]** 유형은 `GET /users/me`의 `travelType` → `useCommuteWords()` (`screens/_hooks/`). 불러오기 전에는 '출근'
 - **[확정]** 초록 배경과 일러스트는 상단 상태 표시줄 뒤까지 이어지고, 기기 높이와 상관없이 첫 화면을 꽉 채운다
 
 ## 나의 기록 요약
@@ -30,15 +30,19 @@
 
 - **[확정]** 최근 6주 읽은 시간 막대 그래프 (마지막이 이번 주)
 - **[확정]** 이번 주가 지난주보다 늘었을 때만 '지난주보다 N분 더 읽었어요. 꾸준히 늘고 있어요!'를 보여준다. 줄었거나 같으면 문구 없음. N은 앱에서 계산한다 (이번 주 − 지난주)
-- **[임시]** 지금 코드는 문구를 항상 보여준다
 
 ## 최근 저장한 기사 (`GET /scraps?type=ARTICLE&sort=LATEST`)
 
 - **[확정]** 최근 저장한 기사 3개 (카테고리 · 제목). '전체보기' → 보관함 기사 탭(`archive?tab=article`)
 - **[임시]** 저장한 기사가 없으면 '최근 저장한 기사가 없어요!' 문구만 — 빈 상태 디자인 없음
 
-## 미정
+## 로딩 · 에러 · 빈 데이터
 
-- **[미정]** 컨디션 기록 카드(`GET /stats/conditions`) — 넣을 예정이지만 시점 · 위치 미정. 컴포넌트(`my/_components/condition-card.tsx`)는 만들어 뒀다. 문구 기간도 미정 — API는 이번 달 최다(`monthTopCondition`)만 주고, 올해 최다는 `yearCounts`로 앱에서 계산해야 한다
-- **[미정]** 최근 저장한 기사의 카테고리 칩 색 — API는 `categoryId` · `categoryName`만 준다. id → 칩 키 매핑표를 만들려면 id가 고정인지와 `GET /categories` 실제 목록 — 백엔드 확인
-- **[미정]** 데이터가 없을 때 화면 — API가 `empty: true`를 준다 (summary: Empty UI, weekly: 초기 안내)
+- **[임시]** 로딩 — 화면 가운데 점 세 개(`components/loading-dots`)
+- **[임시]** 에러 — 전역 토스트(서버 에러 메시지)만 띄우고 실패한 영역은 0으로 둔다. 에러 화면 디자인이 나오면 교체
+- **[임시]** 빈 데이터(`empty: true`) — 요약 · 그래프는 0을 그대로 보여준다
+
+## 결정
+
+- **[확정]** 컨디션 기록 카드(`GET /stats/conditions`)는 넣지 않는다. 컴포넌트(`my/_components/condition-card.tsx`)는 남겨 둔다
+- **[확정]** 카테고리 칩 색 — 서버 `categoryId`는 고정. id → 칩 키는 `screens/_constants.ts`의 `CATEGORY_KEY_BY_ID` (스포츠 = `career` 키)

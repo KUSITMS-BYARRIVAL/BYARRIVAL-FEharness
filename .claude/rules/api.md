@@ -40,5 +40,5 @@ paths:
 | 위치 | 처리 |
 | --- | --- |
 | `lib/api-client.ts` | 모든 에러를 `ApiError`로 변환 (UI 처리 X) |
-| `lib/query-client.ts` | mutation 실패 → 기본 토스트 / 네트워크 · 5xx만 재시도 |
-| 화면 | 조회 실패 → 에러 화면 / 다른 모양이 필요한 mutation → `meta: { skipToast: true }` 후 직접 표시 |
+| `lib/query-client.ts` | 조회 · mutation 실패 → 기본 토스트 / 네트워크 · 5xx만 재시도 |
+| 화면 | 에러 화면 · 다른 모양이 필요한 조회 · mutation → `meta: { skipToast: true }` 후 직접 표시 ([임시] 에러 화면 디자인 전까지 조회 실패는 토스트만) |

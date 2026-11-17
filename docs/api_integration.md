@@ -126,7 +126,8 @@ export function useUpdateMe() {
 const { data, isPending, isError, error, refetch } = useGetTrendingNews();
 
 if (isPending) return <Loading />;
-if (isError) return <Error message={error.message} onRetry={refetch} />;
+// 실패는 전역 토스트가 알린다. 에러 화면이 필요하면 훅에 meta: { skipToast: true } 후:
+// if (isError) return <Error message={error.message} onRetry={refetch} />;
 if (data.length === 0) return <Empty />;
 return <TrendingList data={data} />;
 
