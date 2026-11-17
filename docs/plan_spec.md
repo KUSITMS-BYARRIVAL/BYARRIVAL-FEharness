@@ -39,7 +39,7 @@
 | 도메인 | 코드 이름 | Swagger 태그 |
 | --- | --- | --- |
 | 인증 | `auth` | Auth |
-| 마이·설정 | `user` | User · Onboarding · Terms · Category |
+| 마이·설정 | `user` | User · Onboarding · Terms · Category · Region |
 | 알림 | `notification` | Notification · Notification Setting · Device |
 | 홈·탑승 | `ride` | Route |
 | 퀴즈 | `quiz` | Quiz |

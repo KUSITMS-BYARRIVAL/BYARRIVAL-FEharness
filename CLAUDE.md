@@ -35,7 +35,8 @@ Expo는 SDK마다 breaking change가 있다. Expo · EAS · React Native API를 
 - 스타일: NativeWind v4 (Tailwind 3) + `cn()` ([src/lib/cn.ts](src/lib/cn.ts)), 디자인 토큰은 `src/theme/`
 - 서버 상태: TanStack Query + Axios / 전역 상태: Zustand
 - 인앱 브라우저: `expo-web-browser` (기사 원문 보기)
-- 토큰 저장: `expo-secure-store` (미설치 — 로그인 연동 때 `npx expo install`)
+- 토큰 저장: `expo-secure-store`
+- 소셜 로그인: `expo-apple-authentication` · `@react-native-kakao/core`·`user` ([근거](docs/decisions/social_login_sdk.md)) — 네이티브 모듈이라 development build 필요
 - 테스트: Jest (`jest-expo`) + React Native Testing Library / E2E: Maestro (레포 의존성 아님 — 각자 Mac에 설치, testing_guide)
 - 품질: ESLint (`eslint-config-expo`) · Prettier · Husky + lint-staged
 - 패키지 매니저: npm / 빌드·배포: EAS

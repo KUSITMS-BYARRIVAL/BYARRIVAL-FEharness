@@ -27,6 +27,7 @@ plan_spec · [screens/](../screens/)는 _현재 상태_(도메인 모델·데이
 | 다시 나올 질문 | 기록 |
 | --- | --- |
 | API 서비스 · Query 훅을 어떤 단위로 나누나, 이 API는 어느 도메인 파일에 넣나, 쿼리 키를 한곳에 모아야 하지 않나 | [api_layer_structure.md](api_layer_structure.md) |
+| 카카오 로그인을 다른 라이브러리(kakao-login · 웹 OAuth)로 하면 안 되나, 카카오 앱 키를 EXPO_PUBLIC_으로 둬도 되나 | [social_login_sdk.md](social_login_sdk.md) |
 
 ## 폐기 — 뒤집혔거나 무효가 된 결정
 

@@ -4,7 +4,9 @@
 
 ## 공통
 
-사용 API: `GET /users/me/onboarding` · `PATCH /users/me/onboarding` · `POST /users/me/onboarding/complete` · `GET /categories`
+사용 API: `GET /users/me/onboarding` · `PATCH /users/me/onboarding` · `POST /users/me/onboarding/complete` · `GET /categories` · `GET /regions`
+
+- **[확정]** 단계마다 '다음으로'를 누르면 그 화면 값만 `PATCH`로 저장하고, 성공하면 다음 단계로 이동한다. 실패는 전역 토스트 (닉네임만 입력창 아래 문구)
 
 - **[확정]** 입력 7단계 + 마지막 최종 확인(`complete`)으로 구성
 - **[확정]** 상단 Progress Stepper가 단계마다 한 칸씩 이동한다. 최종 확인(`complete`) 화면에도 표시된다
@@ -36,7 +38,7 @@
 
 - **[확정]** 복수 선택 — 경제 / 테크 / 커리어 / 사회 / 글로벌 / 라이프 / 과학 / 문화. 최소 1개
 - **[미정]** 최대 선택 개수
-- **[미정]** 선택지를 `GET /categories`(id · name)로 받을 때 카테고리별 아이콘을 어떻게 짝지을지. 지금은 8개를 아이콘과 함께 코드에 고정
+- **[임시]** 선택지 8개는 아이콘과 함께 코드에 고정하고, 저장할 때 `GET /categories`의 name과 선택지 이름을 맞춰 id로 바꾼다. 서버 이름이 바뀌면 그 분야는 저장되지 않는다
 
 ## 6. 직군 (`job-group.tsx`)
 
@@ -46,9 +48,10 @@
 
 ## 7. 근무지 (`region.tsx`)
 
-- **[확정]** 시/도 탭(기본 서울) + 시/군/구 목록에서 하나만 고른다. '○○ 전체'를 고르면 시/도 전체
+- **[확정]** 시/도 탭(기본은 서버 목록 첫 번째) + 시/군/구 목록에서 하나만 고른다. 목록은 `GET /regions` 그대로
+- **[확정]** '○○ 전체'(시/도 전체) 선택은 두지 않는다 — 시/군/구만 고른다
 - **[확정]** 지역명 통합 검색 (예: '강남' → 서울 강남구). 고른 지역은 칩으로 보이고 X로 지운다
-- **[미정]** Swagger 온보딩 API에 근무지 필드가 없다 — 백엔드 확인 필요
+- **[확정]** 근무지는 `PATCH /users/me/onboarding`의 `sigunguId`로 저장한다 (Notion 명세와 다르면 Swagger 기준)
 
 ## 최종 확인 (`complete.tsx`)
 
