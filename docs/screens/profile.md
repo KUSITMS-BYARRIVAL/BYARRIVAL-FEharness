@@ -19,6 +19,7 @@
 - **[확정]** 세션을 비울 때 토큰 · 쿼리 캐시 · 온보딩 초안을 모두 지운다
 - **[임시]** 회원 탈퇴 진입점은 시안이 없어 기타 섹션 마지막 줄. 탈퇴해도 6개월 안에 같은 계정으로 로그인하면 복원된다 (서버 정책)
 - **[미정]** 닉네임 수정 · 프로필 사진(`PUT` · `DELETE /users/me/profile-image`) · 알림·위젯 · 고객센터 · 개인정보 처리방침 — 시안 없음
+  - 알림 설정은 API가 있다 (`GET` · `PATCH /notification-settings`) — [notifications.md](notifications.md) 「알림 권한」
 
 ## 이동 상황 (`user-type.tsx`)
 

@@ -19,7 +19,7 @@
 - **[확정]** 읽음 기준 — 알림 항목을 누르거나 '모두 읽음'을 눌렀을 때만 읽음이 된다. 알림함에 들어가기만 해서는 읽음이 되지 않는다
 - **[확정]** 홈 · 보관함 · 도착 화면 알림 아이콘의 빨간 점은 안 읽은 알림이 1개 이상이면 표시한다 (`GET /notifications/unread-count`)
 - **[임시]** 지금 코드는 알림함에 들어가면 빨간 점이 사라진다
-- **[미정]** OS 푸시 알림을 눌러 앱에 들어온 경우 그 알림을 읽음 처리할지 (서버 처리 / 앱에서 `PATCH …/read`)
+- **[미정]** OS 푸시 알림을 눌러 앱에 들어온 경우 그 알림을 읽음 처리할지 — 안: 앱이 알림함 항목을 누를 때와 같은 이동 함수에서 `PATCH …/read` (이미 읽어도 성공). 푸시 `data`에 `notificationId`가 와야 한다 — 백엔드 확인
 - **[확정]** 제목 · 본문 문구는 서버가 내려준다 (연속 기록 알림의 출근길 / 등굣길 / 이동길 같은 유형별 문구 포함). 노선 알림 제목은 사용자 유형과 무관
 - **[확정]** 알림은 30일 지나면 자동 삭제, 최대 100개까지 노출. 목록 하단에 '알림은 30일 동안 보관돼요.'
 
@@ -38,7 +38,7 @@
 
 - **[확정]** 퀴즈 알림은 없다 (화면설계서의 퀴즈 알림은 제외)
 - **[미정]** `POPULAR_ARTICLE` — 디자인 추후 추가. 지금은 목데이터에 넣지 않는다
-- **[미정]** 알림마다 오는 `params`(이동에 필요한 값, 예: 노선 ID)의 내용 — Swagger에 정의 없음
+- **[미정]** 알림마다 오는 `params`(이동에 필요한 값, 예: 노선 ID)의 키 — Swagger는 `Record<string, string>`만 정의하고 유형별 키는 없다. 유형별 키 · 푸시 `data`에 `type` · `params`가 오는지 백엔드 확인
 - **[임시]** `SERVICE_NOTICE` — 공지사항 페이지가 없어 홈으로 이동한다
 - **[임시]** `ROUTE_READY` — 탑승권(`ride/boarding-pass`)으로 이동. 지난 노선이면 홈 + 토스트로 보내는 처리는 하지 않는다
 - **[임시]** 빈 화면('아직 받은 알림이 없어요' + [알림 설정하기]) · 로딩(스켈레톤 3줄) · 에러(인라인 에러 + [다시 시도])는 API 연결 후 구현한다
@@ -47,9 +47,19 @@
 
 사용 API: `PUT` · `DELETE /devices` · `PUT /users/me/notification-permission` · `POST /notifications/test`(개발 · QA용)
 
-- 아직 설정 없음 — `expo-notifications` · Firebase · `app.json` 플러그인 · development build가 필요하다
+- 네이티브 설정은 DCK-193에서 추가 (`@react-native-firebase/app` · `messaging` · `expo-notifications` 플러그인 · Firebase 설정 파일). FCM은 iOS 시뮬레이터에서 동작하지 않아 실기기 빌드(`development-device`)로 확인한다
+- **[확정]** 서버는 iOS · Android 모두 FCM으로 보낸다. 토큰은 `@react-native-firebase/messaging`의 `getToken()` (iOS도 FCM 토큰), Firebase에 APNs 키 연결 완료
 - **[확정]** 기기 토큰은 로그인 직후 · 앱 실행 시 · 토큰이 바뀔 때 `PUT /devices`로 등록한다 (같은 토큰을 다시 보내도 된다)
-- **[미정]** iOS 토큰 종류 — `PUT /devices`는 `fcmToken`을 받는데, `expo-notifications`가 iOS에서 주는 기기 토큰은 APNs 토큰이다 (SDK 58 문서로 재확인할 것). iOS도 FCM 토큰이어야 하는지 — 백엔드 확인
-- **[미정]** 알림 권한을 요청하는 시점 (온보딩 끝 / 첫 탑승 후 등) — 기획 확인
-- **[미정]** 로그인 담당과 분담 — 로그인 직후 토큰 등록 호출, 로그아웃 시 `fcmToken` 전달(`POST /auth/logout`)
-- **[미정]** Firebase 프로젝트 · Apple 개발자 계정(APNs 키) 관리 주체 — 팀 확인
+- **[확정]** 토큰 등록 · 로그아웃 시 토큰 삭제는 알림 작업에서 한다. 로그아웃은 `POST /auth/logout`에 `fcmToken`을 함께 보내면 서버가 이 기기 토큰도 지운다 (`DELETE /devices` 따로 부르지 않음)
+
+### 알림 권한
+
+사용 API: `PUT /users/me/notification-permission` · `GET` · `PATCH /notification-settings`
+
+- **[확정]** OS 권한은 온보딩(`departure-time.tsx`) 사전 안내 다이얼로그의 [알림 받기]에서만 요청한다. 결과는 서버에 저장한다
+- 다시 켤 곳이 아직 없다 — 온보딩에서 [나중에]를 누르거나 거부하면 앱 안에서 알림을 켤 방법이 없다
+  - iOS는 권한 팝업이 앱 설치 후 한 번만 뜬다. 거부한 뒤에는 휴대폰 설정 화면으로 보내야 한다 (`Linking.openSettings()`). Android 13+도 두 번 거부하면 팝업이 다시 뜨지 않는다
+  - 온보딩 거부 토스트 '마이 > 알림에서 언제든 켤 수 있어요'가 가리키는 화면이 없다
+- **[미정]** 내 정보 > 알림 설정 화면 — 시안 없음. 서버 API는 있다: `GET` · `PATCH /notification-settings` (지금 카테고리는 `ACTIVITY` 하나 = 전체 알림 수신 on/off, 꺼도 알림함에는 쌓인다) + OS 권한 상태
+- **[미정]** 휴대폰 설정에서 바꾼 권한을 앱이 다시 앞으로 올 때 확인해 `PUT /users/me/notification-permission`으로 저장할지 (Swagger 설명은 이 경우를 전제한다)
+- **[미정]** 알림함 빈 화면의 [알림 설정하기] 버튼 이동 위치 — 알림 설정 화면이 없다
