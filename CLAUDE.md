@@ -105,7 +105,7 @@ UT가 끝나고 출시용 화면 퍼블리싱과 API 연동을 함께 진행하�
 - 작업 완료 선언 전 반드시: `npm run lint` · `npm run typecheck` (CI `pr-check.yml`과 동일)
 - 포맷: `npm run format:check` / 의존성·설정 진단: `npx expo-doctor` (SDK와 안 맞는 버전은 `npx expo install --fix`)
 - 단위 테스트: `npm test` (Jest) — 대상 파일과 같은 폴더의 `__tests__/`에 co-location, `app/` 내부 제외. 자세한 규칙은 [testing_guide.md](.claude/rules/testing_guide.md)
-- 빌드: 로컬 빌드 없음 — EAS (`npx eas-cli@latest build`)
+- 빌드: 개발 확인은 로컬 `npx expo run:ios|android` (ios/·android/는 CNG 생성물, gitignore) · 배포·공유 빌드는 EAS (`npx eas-cli@latest build`)
 - 장시간 명령(`npm test` / `npm run lint` / `npm run typecheck`)은 `run_in_background: true`로 실행
 
 ## 자동 리뷰 게이트
