@@ -56,10 +56,11 @@
 
 사용 API: `PUT /users/me/notification-permission` · `GET` · `PATCH /notification-settings`
 
-- **[확정]** OS 권한은 온보딩(`departure-time.tsx`) 사전 안내 다이얼로그의 [알림 받기]에서만 요청한다. 결과는 서버에 저장한다
-- 다시 켤 곳이 아직 없다 — 온보딩에서 [나중에]를 누르거나 거부하면 앱 안에서 알림을 켤 방법이 없다
-  - iOS는 권한 팝업이 앱 설치 후 한 번만 뜬다. 거부한 뒤에는 휴대폰 설정 화면으로 보내야 한다 (`Linking.openSettings()`). Android 13+도 두 번 거부하면 팝업이 다시 뜨지 않는다
-  - 온보딩 거부 토스트 '마이 > 알림에서 언제든 켤 수 있어요'가 가리키는 화면이 없다
-- **[미정]** 내 정보 > 알림 설정 화면 — 시안 없음. 서버 API는 있다: `GET` · `PATCH /notification-settings` (지금 카테고리는 `ACTIVITY` 하나 = 전체 알림 수신 on/off, 꺼도 알림함에는 쌓인다) + OS 권한 상태
-- **[미정]** 휴대폰 설정에서 바꾼 권한을 앱이 다시 앞으로 올 때 확인해 `PUT /users/me/notification-permission`으로 저장할지 (Swagger 설명은 이 경우를 전제한다)
-- **[미정]** 알림함 빈 화면의 [알림 설정하기] 버튼 이동 위치 — 알림 설정 화면이 없다
+- **[확정]** OS 권한은 온보딩(`departure-time.tsx`) 사전 안내 다이얼로그의 [알림 받기]와 마이 프로필의 알림 토글에서 요청한다. 결과는 서버에 저장한다
+- **[임시]** 알림 설정은 시안이 없어 별도 화면 없이 프로필 '개인 설정'의 `알림` 줄 토글로 둔다 (`screens/profile/_hooks/use-notification-toggle.ts`)
+  - 켜짐 = 서버에 저장된 OS 권한이 `GRANTED`이고 `ACTIVITY`가 켜져 있을 때 (`GET /notification-settings`가 둘 다 준다)
+  - 끄기 → `PATCH /notification-settings` `ACTIVITY` 끄기만. OS 권한은 그대로
+  - 켜기 → `ACTIVITY`를 켜고 OS 권한 확인: 허용이면 끝 / 아직 묻지 않았으면 권한 팝업 후 결과 저장 / 다시 물을 수 없으면(iOS 한 번, Android 13+ 두 번 거부) 다이얼로그('알림 권한이 꺼져 있어요' · [이동] / [취소]) → [이동]이면 휴대폰 설정(`Linking.openSettings()`)
+  - 설정을 꺼도 기기 토큰은 지우지 않는다 (수신 설정과 `DELETE /devices`는 별개, 토큰은 앱 실행마다 다시 등록)
+- **[확정]** 프로필 화면에 올 때 · 앱이 다시 앞으로 올 때 OS 권한이 서버 값과 다르면 `PUT /users/me/notification-permission`으로 저장한다 (휴대폰 설정에서 바꾸고 돌아온 경우)
+- **[미정]** 알림함 빈 화면의 [알림 설정하기] 버튼 — 시안에 없어 넣지 않았다
