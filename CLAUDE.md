@@ -36,6 +36,7 @@ Expo는 SDK마다 breaking change가 있다. Expo · EAS · React Native API를 
 - 서버 상태: TanStack Query + Axios / 전역 상태: Zustand
 - 인앱 브라우저: `expo-web-browser` (기사 원문 보기)
 - 토큰 저장: `expo-secure-store`
+- 이벤트 수집: PostHog (`posthog-react-native`) — 빌드 없이 OTA로 반영 가능한 범위만 사용
 - 소셜 로그인: `expo-apple-authentication` · `@react-native-kakao/core`·`user` ([근거](docs/decisions/social_login_sdk.md)) — 네이티브 모듈이라 development build 필요
 - 테스트: Jest (`jest-expo`) + React Native Testing Library
 - 품질: ESLint (`eslint-config-expo`) · Prettier · Husky + lint-staged
@@ -89,6 +90,7 @@ UT가 끝나고 출시용 화면 퍼블리싱과 API 연동을 함께 진행하�
 - API 코드를 처음 만들거나 화면을 mocks → API로 바꿀 때 → [docs/api_integration.md](docs/api_integration.md) (규칙은 `.claude/rules/api.md`가 자동 주입)
 - 화면 작업 시 → `docs/screens/{도메인}.md`만 (도메인 = `src/screens/` 폴더 이름. 예: 홈 화면 → `home.md`). plan_spec 전체를 읽지 말 것
 - UI 작성 · 스타일(색·글꼴·간격·둥글기) 수정 시 → [docs/design.md](docs/design.md)
+- 이벤트 수집 코드 추가 · 수정 시 → [docs/analytics_events.md](docs/analytics_events.md)
 - Expo · RN API 사용 시 → 위 「Expo는 계속 바뀐다」의 문서 / 그 외 새로운·불확실한 라이브러리 API → context7 MCP
 - 디버깅·이상 증상 발견 시 → [docs/learnings/README.md](docs/learnings/README.md)의 「증상」 표를 먼저 훑고, 걸리는 항목의 파일만 읽을 것
 - 구현 패턴 참고가 필요할 때 → [docs/learnings/README.md](docs/learnings/README.md)의 「패턴」 표
