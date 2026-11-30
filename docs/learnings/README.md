@@ -14,6 +14,7 @@
 | `npx expo run:ios`가 시뮬레이터를 골랐는데도 "No code signing certificates are available" / "build onto physical iOS devices"로 실패 | [ios_local_simulator_build.md](ios_local_simulator_build.md) |
 | 네이티브 설정을 바꾼 뒤 `run:ios`의 pod install이 "[react-native-firebase] SPM + static linkage is not supported"로 실패 | [ios_local_simulator_build.md](ios_local_simulator_build.md) |
 | Xcode·xcodebuild에서 "Could not resolve package dependencies" — `app-check` 버전 없음 또는 `KakaoSDKFriendCore` binary target 매핑 실패 | [ios_local_simulator_build.md](ios_local_simulator_build.md) |
+| `eas update`가 "Published!"로 끝났는데 출력된 Runtime version이 스토어 빌드 Runtime과 달라 OTA가 적용되지 않음 (이전 OTA는 정상) | [ota_fingerprint_stale_node_modules.md](ota_fingerprint_stale_node_modules.md) |
 
 ## 패턴 — 구현·설계 시 참고
 
