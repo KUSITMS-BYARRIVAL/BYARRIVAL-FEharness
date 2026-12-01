@@ -12,16 +12,27 @@
 
 ## 프로필 (`profile.tsx`)
 
-사용 API: `GET /users/me` · `GET /categories` · `GET` · `PATCH /notification-settings` · `PUT /users/me/notification-permission` · `PUT` · `DELETE /users/me/profile-image` · `POST /auth/logout` · `DELETE /users/me`
+사용 API: `GET /users/me` · `GET /categories` · `GET` · `PATCH /notification-settings` · `PUT /users/me/notification-permission` · `POST /auth/logout` · `DELETE /users/me`
 
 - **[확정]** 닉네임 · 이동 상황 · 직군 · 근무 지역 · 관심 카테고리를 내 정보로 보여준다
 - **[확정]** 로그아웃 · 회원 탈퇴는 확인 다이얼로그 후 실행하고 로그인 화면으로 (replace). 로그아웃은 서버 요청이 실패해도 기기 세션을 비운다
 - **[확정]** 세션을 비울 때 토큰 · 쿼리 캐시 · 온보딩 초안을 모두 지운다
 - **[임시]** 회원 탈퇴 진입점은 시안이 없어 기타 섹션 마지막 줄. 탈퇴해도 6개월 안에 같은 계정으로 로그인하면 복원된다 (서버 정책)
-- **[임시]** 프로필 사진: 사진을 누르면 시트에서 '앨범에서 선택'(정사각형 자르기, `expo-image-picker`) · '기본 이미지로 변경'(사진 있을 때만). `PUT` · `DELETE /users/me/profile-image`, 성공 응답으로 내 정보 갱신. 시안이 나오면 교체
+- **[확정]** 닉네임 옆 연필 아이콘(닉네임과 한 줄로 누름) → 프로필 수정. 프로필 사진은 보여주기만 한다
 - **[임시]** '개인 설정'의 `알림` 줄은 이동 대신 토글 (동작은 notifications.md 「알림 권한」)
-- **[미정]** 닉네임 수정 · 위젯 · 고객센터 · 개인정보 처리방침 — 시안 없음
-- **[임시]** 닉네임 옆 연필 아이콘은 눌러도 동작이 없어 화면에서 뺐다 (심사 대비). 닉네임 수정 화면이 생기면 다시 넣는다
+- **[미정]** 위젯 · 고객센터 · 개인정보 처리방침 — 시안 없음
+
+## 프로필 수정 (`edit.tsx`)
+
+사용 API: `PATCH /users/me` (nickname) · `PUT` · `DELETE /users/me/profile-image`
+
+- **[확정]** 닉네임(이름)은 현재 값을 채워둔다. 규칙은 온보딩과 같다 (`utils/validate-nickname.ts`). 규칙 위반 · 서버 닉네임 오류(`INVALID_NICKNAME`)는 입력창 아래 문구
+- **[확정]** 이 화면만 '고르면 바로 저장'이 아니라 [저장하기]로 저장한다. 바뀐 게 없거나 닉네임 규칙 위반이면 비활성
+- **[확정]** 저장은 바뀐 항목만 닉네임 → 사진 순서로 보낸다 (응답이 각각 내 정보 전체라 동시에 보내면 캐시가 서로 덮어씀). 성공한 건 반영하고, 실패는 토스트로 알리고 화면에 남는다. 모두 성공하면 프로필로 돌아간다
+- **[확정]** 바뀐 내용이 있으면 나갈 때(헤더 뒤로 · iOS 스와이프 · Android 뒤로) 확인 다이얼로그
+- **[임시]** 카메라 버튼 → 시트 '앨범에서 선택'(정사각형 자르기, `expo-image-picker`) · '기본 이미지로 변경'(사진 있을 때만). 고르면 미리보기만 바뀐다. 시안 없음
+- **[임시]** 나가기 다이얼로그 문구 "저장하지 않고 나갈까요?" / "수정한 내용은 저장되지 않아요" / 나가기 · 취소. 시안 없음
+- **[미정]** 화면 이벤트 이름 (analytics_events.md에 없음)
 
 ## 이동 상황 (`user-type.tsx`)
 
