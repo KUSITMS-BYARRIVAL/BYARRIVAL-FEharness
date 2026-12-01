@@ -60,7 +60,7 @@
 - **[확정]** 세션 원본은 `stores/auth-store.ts` — 토큰(access · refresh) · 온보딩 완료 여부. 둘 다 SecureStore에 저장하고, 스토어는 메모리 사본 (persist 금지)
 - **[확정]** 앱 시작 시 `restoreSession()`이 SecureStore를 읽을 때까지 스플래시를 유지한다. 네트워크 없이 분기한다 (형식이 깨졌거나 읽기 실패 → 비로그인)
 - **[확정]** 로그인 응답(`onboardingCompleted` · `termsAgreed`)으로 세션 시작, 온보딩 완료 시 완료로 저장, 로그아웃 · 탈퇴 · 재발급 실패 시 토큰 · 쿼리 캐시 · 온보딩 초안을 모두 비운다
-- **[확정]** 화면 분기는 루트 `_layout`의 `Stack.Protected` — 비로그인 → `(auth)` / 온보딩 전 → `(onboarding)` / 완료 → `(app)`. 그룹이 닫히면 `redirectTo`로 각각 `/intro` · `/terms`(약관 미동의) 또는 `/nickname` · `/`
+- **[확정]** 화면 분기는 루트 `_layout`의 `Stack.Protected` — 비로그인 → `(auth)` / 온보딩 전 → `(onboarding)` / 완료 → `(app)`. 그룹이 닫히면 `redirectTo`로 각각 `/sign-in` · `/terms`(약관 미동의) 또는 `/nickname` · `/`
   - `redirectTo`를 지정하지 않으면 루트 첫 화면 `/`(홈 그룹 안)로 가서, 홈이 아직 닫혀 있으면 Unmatched Route가 된다
 - **[확정]** 약관 동의 여부도 SecureStore에 저장한다. 약관 화면 전에 만든 세션(값 없음)은 동의한 것으로 본다
 
@@ -73,8 +73,7 @@ src/app/
 ├── _layout.tsx                  # [Root Stack] 폰트 로딩 · 세션 복원 끝나면 스플래시 숨김 · Stack.Protected 가드(§4) · DialogHost / ToastHost
 ├── +not-found.tsx               # (미구현) 존재하지 않는 경로 진입 시 화면
 │
-├── (auth)/                      # ── 비로그인 영역 (_layout: 진입 화면 intro) ──
-│   ├── intro.tsx                # 서비스 소개 인트로 (스플래시 대신 보여주는 화면) → sign-in (replace)
+├── (auth)/                      # ── 비로그인 영역 (_layout: 진입 화면 sign-in) ──
 │   └── sign-in.tsx              # 로그인 (카카오 / Apple) → 항상 nickname
 │
 ├── (onboarding)/                # ── 온보딩 (_layout: 진입 화면 nickname. Progress Stepper는 화면마다 렌더) ──
@@ -122,10 +121,7 @@ src/app/
 ```
 
 - **[확정]** 로그인 · 온보딩 분기 — §4 세션 · `Stack.Protected` 가드. 개발 모드에서도 우회하지 않는다 (테스트는 로그인 화면의 DEV 토큰 로그인)
-- **[확정]** `(auth)/intro.tsx` — 스플래시 역할을 하는 인트로 화면. 라우트로 유지한다
-  - 앱 실행 직후 JS가 뜨기 전에는 OS 기본 스플래시(`app.json`의 이미지·배경색)가 반드시 보인다. 이 스플래시를 인트로 첫 화면과 같은 배경·로고로 맞춰 하나의 화면처럼 이어지게 한다
-- **[임시]** 인트로 → 로그인 이동 — 지금은 버튼. 앱 준비(폰트·세션 확인)가 끝나고 최소 노출 시간이 지나면 자동으로 sign-in으로 넘어간다
-- **[미정]** 인트로 최소 노출 시간 — 2초 또는 3초
+- **[확정]** 인트로 화면은 두지 않는다. 비로그인 첫 화면은 `(auth)/sign-in.tsx`
 - **[미정]** `profile/` 하위 페이지 — 리스트 항목이 확정되면 경로 생성
 
 ## 화면 사양
@@ -134,7 +130,7 @@ src/app/
 
 | 도메인 (`src/screens/`) | 사양 | 화면 |
 | --- | --- | --- |
-| `auth` | [auth.md](screens/auth.md) | 인트로 · 로그인 |
+| `auth` | [auth.md](screens/auth.md) | 로그인 |
 | `onboarding` | [onboarding.md](screens/onboarding.md) | 온보딩 7단계 · 최종 확인 |
 | `home` | [home.md](screens/home.md) | 홈 |
 | `my` | [my.md](screens/my.md) | 마이 — 나의 기록 |
