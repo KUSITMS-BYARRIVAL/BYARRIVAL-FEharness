@@ -18,19 +18,40 @@
 
 ### 사용자
 
-**[미정]**
+**[확정]** 대중교통으로 출근 · 통학 · 이동하는 사람. 사용자 유형은 직장인 / 학생 / 기타이고, 유형에 따라 화면 문구('출근 · 등교 · 이동')가 바뀐다.
 
 ### 핵심 기능
 
-**[미정]**
+**[확정]**
+
+- **뉴스 탑승** — 그날 컨디션을 고르면 이동 시간에 맞춘 기사 후보가 나오고, 담은 기사로 하루 1개의 노선을 만든다 → 정거장마다 기사를 읽고(원문 보기) 도착한다
+- **오늘의 퀴즈** — 도착 후 그날 읽은 기사로 3지선다 퀴즈
+- **스몰토크** — 오늘 뉴스로 만든 대화거리 한마디
+- **보관함** — 북마크한 기사 · 스몰토크
+- **나의 기록** — 누적 · 이번 달 이용 시간, 연간 잔디, 최근 6주 읽은 시간
+- **홈** — 연속 이용 일수, 직군별 인기 기사, 탑승 이어하기
+- **알림** — 노선 준비 · 미완주 · 연속 기록 · 스몰토크 · 인기 기사 푸시와 알림함
 
 ### 범위 밖
 
-**[미정]**
+**[확정]** 스몰토크 상세 화면 · 공지사항 페이지 · 컨디션 기록 카드 · 퀴즈 알림 · 네이티브 크래시 수집 · 세션 리플레이
 
 ## §2. 도메인 모델
 
-**[미정]** — 앱에서 쓰는 핵심 용어와 규칙 (예: 이동, 컨디션, 뉴스 콘텐츠, 성취)
+**[확정]** 앱에서 쓰는 핵심 용어. 화면별 규칙은 [docs/screens/](screens/).
+
+| 용어 | 뜻 |
+| --- | --- |
+| 서비스일 | 하루의 기준. 매일 KST 04:00에 바뀐다 |
+| 컨디션 | 맑음 · 보통 · 흐림 · 비 4단계. 추천 기사의 난이도 · 개수를 정한다 |
+| 노선 (route) | 서비스일마다 1개. 상태 `NONE` → `CREATED`(기사 담는 중) → `BOARDING`(탑승권) → `IN_PROGRESS`(운행 중) → `COMPLETED`(도착). 기사가 없으면 `EMPTY`, 날이 지나면 `EXPIRED` |
+| 목표 시간 (T) | 그날 이동 시간. 담은 기사 읽는 시간 합계가 T의 70~120%이거나 더 담을 카드가 없으면 출발할 수 있다 (`cart.startable`) |
+| 담기 (cart) | 후보 카드에서 기사를 노선에 넣는 것. 담은 순서가 정거장 순서 |
+| 정거장 (stop) | 노선에 담은 기사 하나 |
+| 완독 | 정거장에서 '원문 보기'를 누른 것. 완독해야 다음 정거장으로 넘어간다 |
+| 완주 · 도착 | 모든 정거장을 완독하고 도착 화면에 온 것 |
+| 연속 이용 (streak) | 이어서 이용한 일수 (`streakDays`). 계산 기준은 서버가 정한다 |
+| 사용자 유형 (`travelType`) | 직장인 · 학생 · 기타. 문구 치환은 `COMMUTE_WORDS` |
 
 ### 도메인 코드 이름
 
@@ -53,7 +74,7 @@
 
 ## §3. 데이터 모델
 
-**[미정]** — API 확정 후 화면별로 필요한 값 정리
+**[확정]** 이 문서에 따로 적지 않는다. 요청 · 응답 형식의 원본은 Swagger, 앱 타입은 `src/types/{도메인 코드}/`
 
 ## §4. 인증/세션 모델
 
@@ -66,63 +87,65 @@
 
 ## §5. 라우트 구조
 
-**[확정]** Expo Router 파일 기반 라우팅. 아래 트리는 **현재 코드 기준**이다. `(미구현)` 표시는 계획만 있고 파일이 없는 라우트.
+**[확정]** Expo Router 파일 기반 라우팅. 아래 트리는 **현재 코드 기준**이다.
 
 ```
 src/app/
-├── _layout.tsx                  # [Root Stack] 폰트 로딩 · 세션 복원 끝나면 스플래시 숨김 · Stack.Protected 가드(§4) · DialogHost / ToastHost
-├── +not-found.tsx               # (미구현) 존재하지 않는 경로 진입 시 화면
+├── _layout.tsx                  # [Root Stack] 폰트 로딩 · 세션 복원 끝나면 스플래시 숨김 · Stack.Protected 가드(§4) · 에러 바운더리 · DialogHost / ToastHost
 │
-├── (auth)/                      # ── 비로그인 영역 (_layout: 진입 화면 sign-in) ──
-│   └── sign-in.tsx              # 로그인 (카카오 / Apple) → 항상 nickname
+├── (auth)/                      # ── 비로그인 영역 ──
+│   └── sign-in.tsx              # 로그인 (카카오 / Apple) → 약관 · 온보딩 · 홈 중 응답에 맞는 곳
 │
-├── (onboarding)/                # ── 온보딩 (_layout: 진입 화면 nickname. Progress Stepper는 화면마다 렌더) ──
+├── (onboarding)/                # ── 약관 · 온보딩 (Progress Stepper는 화면마다 렌더) ──
+│   ├── terms.tsx                # 0. 약관 동의
 │   ├── nickname.tsx             # 1. 닉네임 입력
 │   ├── user-type.tsx            # 2. 직장인 / 학생 / 기타
-│   ├── departure-time.tsx       # 3. 출근 시작 시각
+│   ├── departure-time.tsx       # 3. 출근 시작 시각 · 알림 권한 안내
 │   ├── travel-time.tsx          # 4. 출근 이동 시간
-│   ├── interests.tsx            # 5. 관심 카테고리 — 경제 / 테크 / 커리어 / 사회 / 글로벌 / 라이프 / 과학 / 문화 (복수 선택)
+│   ├── interests.tsx            # 5. 관심 카테고리 (복수 선택)
 │   ├── job-group.tsx            # 6. 직군 선택
 │   ├── region.tsx               # 7. 근무지
-│   └── complete.tsx             # 온보딩 완료 → 홈 (replace)
+│   └── complete.tsx             # 최종 확인 → 홈 (replace)
 │
 └── (app)/                       # ── 메인 ──
-    ├── _layout.tsx              # [Stack] 진입 화면 (tabs). 접근은 루트 가드가 정한다
+    ├── _layout.tsx              # [Stack] 진입 화면 (tabs) · OS 푸시 열기 처리
     │
     ├── (tabs)/                  # ── 하단 탭 (탭바 보이는 화면) ──
     │   ├── _layout.tsx          # [Tabs] 홈 / 보관함 / 마이 · 커스텀 TabBar
     │   ├── index.tsx            # 홈
-    │   ├── archive.tsx          # 보관함 — 기사 / 스몰토크 상단 탭
-    │   │                        #   · ?tab=article|smalltalk  처음 열 탭 (기본 article)
+    │   ├── archive.tsx          # 보관함 — ?tab=article|smalltalk 처음 열 탭 (기본 article)
     │   └── my.tsx               # 마이 홈(나의 기록)
     │
     ├── notifications.tsx        # 알림
-    ├── trending.tsx             # 지금 출근길에서 많이 봐요 — 전체보기
+    ├── trending.tsx             # 지금 출근길에서 많이 봐요 — 전체보기 (?chip= 칩 위치)
     │
     ├── smalltalk/
-    │   └── index.tsx            # 스몰토크 목록 (홈 Editor's Pick 더보기 / 도착 화면 '스몰토크 확인하기' 공통 진입)
+    │   └── index.tsx            # 스몰토크 목록 (홈 더보기 · 도착 · 알림에서 진입)
     │
-    ├── ride/                    # ── 뉴스 탑승 플로우 (_layout 없음 → (app) Stack에 직접 쌓임)
-    │   ├── condition.tsx        # 탑승 준비 - 컨디션 선택 → select
-    │   ├── select.tsx           # 탑승 준비 - 뉴스 탑승하기 (기사 고르기) → boarding-pass
-    │   │                        #   · ?extra=1  추가 탑승 모드 — 추가 기사 목록, 완료 시 back
-    │   ├── boarding-pass.tsx    # 탑승 준비 - 출발: BOARDING PASS → stop
-    │   │                        #   · 다른 뉴스 더 탑승시키기 → select?extra=1
-    │   ├── stop.tsx             # 운행 - n/N번째 정거장: 기사 · 원문 보기(expo-web-browser), 정거장은 가로 스와이프
-    │   │                        #   · ?start=N  이어서 탑승할 때 몇 번째 정거장부터 열지 (0부터 셈, 3번째면 2) — 홈 '이어서 탑승하기'에서 전달
-    │   └── arrival.tsx          # 도착 - 오늘도 해냈다!
-    │                            #   · ?readCount=N  운행 중 원문을 연 기사 수
+    ├── ride/                    # ── 뉴스 탑승 플로우 (_layout 없음 → (app) Stack에 직접 쌓임). 상태는 GET /routes/today
+    │   ├── condition.tsx        # 컨디션 선택 → select
+    │   ├── select.tsx           # 뉴스 탑승하기 (기사 담기) → boarding-pass
+    │   ├── boarding-pass.tsx    # 탑승권 → stop (replace) / 다른 뉴스 더 탑승시키기 → select
+    │   ├── stop.tsx             # n/N번째 정거장 — 하단 버튼으로만 이동, 서버 currentStop부터
+    │   └── arrival.tsx          # 도착 — 오늘도 해냈다!
+    │
     ├── quiz/
     │   ├── index.tsx            # 오늘의 퀴즈
-    │   └── result.tsx           # (미구현) 퀴즈 종료
+    │   └── result.tsx           # 퀴즈 결과
     │
     └── profile/                 # ── 마이 홈 프로필 아이콘에서 진입 (탭바 없음) ──
-        └── index.tsx            # 프로필
+        ├── index.tsx            # 프로필
+        ├── edit.tsx             # 프로필 수정 (닉네임 · 사진)
+        ├── user-type.tsx        # 이동 상황
+        ├── job-group.tsx        # 직군
+        ├── region.tsx           # 근무 지역
+        ├── interests.tsx        # 관심 카테고리
+        ├── travel-time.tsx      # 요일별 이동 시간
+        └── departure-time.tsx   # 요일별 출근 시간
 ```
 
 - **[확정]** 로그인 · 온보딩 분기 — §4 세션 · `Stack.Protected` 가드. 개발 모드에서도 우회하지 않는다 (테스트는 로그인 화면의 DEV 토큰 로그인)
 - **[확정]** 인트로 화면은 두지 않는다. 비로그인 첫 화면은 `(auth)/sign-in.tsx`
-- **[미정]** `profile/` 하위 페이지 — 리스트 항목이 확정되면 경로 생성
 
 ## 화면 사양
 
@@ -139,6 +162,7 @@ src/app/
 | `ride` | [ride.md](screens/ride.md) | 컨디션 선택 · 뉴스 탑승하기 · 탑승권 · 정거장 · 도착 |
 | `quiz` | [quiz.md](screens/quiz.md) | 오늘의 퀴즈 · 결과 |
 | `notifications` | [notifications.md](screens/notifications.md) | 알림 |
+| `smalltalk` | [smalltalk.md](screens/smalltalk.md) | 스몰토크 목록 |
 
 - **[확정]** 하단 탭(홈 · 보관함 · 마이)은 탭바가 보이는 화면 묶음. 탭을 눌러 서로 이동한다
 - 새 화면은 `docs/screens/{도메인}.md`를 추가하고 위 표에 한 줄 추가한다

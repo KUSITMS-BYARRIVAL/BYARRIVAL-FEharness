@@ -6,7 +6,7 @@ description: 세션에서 배운 점을 docs/learnings/에 기록하고 README �
 
 세션에서 새로 알게 된 패턴·버그·주의점을 `docs/learnings/`에 상세 기록하고,
 `docs/learnings/README.md` 색인에 한 줄 추가한다. 자동 주입되는 룰로 승격할 내용이면
-`.claude/rules/`에도 압축해 함께 반영한다. `docs/`·`.claude/rules/`는 하네스 레포(private)에 있으므로 하네스 레포에 커밋해 팀원과 공유한다.
+`.claude/rules/`에도 압축해 함께 반영한다. `docs/`·`.claude/rules/`는 하네스 레포에 있으므로 하네스 레포에 커밋해 팀원과 공유한다.
 
 ## 절차
 

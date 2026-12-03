@@ -4,9 +4,10 @@
 
 ## Swagger
 
-- UI: `https://<BACKEND_HOST>/swagger-ui/index.html`
-- OpenAPI JSON: `https://<BACKEND_HOST>/v3/api-docs` — 경로 · 요청 · 응답 스키마는 여기서 확인한다
-- API는 하나씩 추가되는 중이다. 화면에 필요한 API가 없으면 `mocks/`로 두고 사용자에게 알린다
+- UI: `{서버 주소}/swagger-ui/index.html`
+- OpenAPI JSON: `{서버 주소}/v3/api-docs` — 경로 · 요청 · 응답 스키마는 여기서 확인한다
+- 서버 주소는 공개 문서에 적지 않는다. 팀 노션에서 확인한다
+- 화면에 필요한 API가 없으면 `mocks/`로 두고 사용자에게 알린다
 - 서버 base URL은 `.env`의 `EXPO_PUBLIC_API_BASE_URL` (값은 사용자가 직접 넣는다)
 
 ## 폴더

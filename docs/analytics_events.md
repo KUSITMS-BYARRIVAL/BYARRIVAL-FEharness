@@ -62,6 +62,7 @@
 | `/archive` (`tab=smalltalk`) | 보관함 스몰토크 탭 (BX-02) | `saved_smalltalk` | 기획 — 탭은 경로가 같아 `tab` 값으로 나눈다 |
 | `/my` | 마이 | `my` | 개발 |
 | `/profile` | 프로필 · 설정 | `my_settings` | 개발 |
+| `/profile/edit` | 프로필 수정 | `/profile/edit` (경로 그대로) | 개발 |
 | `/profile/travel-time` | 요일별 이동 시간 (MY-03) | `my_commute_time` | 기획 |
 | `/profile/departure-time` | 요일별 출근 시간 (MY-04 · MY-05 시트) | `my_commute_start` | 기획 |
 | `/profile/user-type` | 이동 상황 (MY-06) | `my_situation` | 기획 |

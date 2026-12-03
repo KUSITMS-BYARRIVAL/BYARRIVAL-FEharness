@@ -36,10 +36,10 @@
 - **[확정]** OS 푸시를 눌러 앱이 열리면(꺼진 상태 · 백그라운드 모두) `data.notificationId`로 읽음 처리(`PATCH …/read`)하고 `data.type`과 나머지 키(params)로 같은 화면을 연다 (`screens/notifications/_hooks/use-open-push-notification.ts`, `(app)/_layout.tsx`에서 호출). FCM data 값은 모두 문자열
 - **[확정]** 앱을 보고 있을 때(포그라운드) 온 푸시는 배너 없이 알림 쿼리를 다시 받아 빨간 점 · 알림함만 갱신한다 (`hooks/use-refresh-notifications-on-push.ts`). **[미정]** 포그라운드 배너(iOS `firebase.json` 설정 · Android 로컬 알림) — 출시 후 검토
 - **[확정]** 퀴즈 알림은 없다 (화면설계서의 퀴즈 알림은 제외)
-- **[임시]** `SMALLTALK` — 백엔드 안내는 스몰토크 상세(`GET /smalltalks/{smalltalkId}`)지만 상세 화면 · 디자인이 없어 목록으로 보낸다
+- **[확정]** `SMALLTALK` — 스몰토크 상세 화면은 두지 않고 목록으로 보낸다
 - **[임시]** `SERVICE_NOTICE` — 어드민 작업 때 params 확정 예정. 공지사항 페이지가 없어 홈으로 이동한다
 - **[임시]** `TEST` — 점검 아이콘. 앱이 모르는 유형이 오면 `TEST`처럼 보여준다
-- **[임시]** 상태 화면 — 빈 화면은 '아직 받은 알림이 없어요' 문구만 있다 ([알림 설정하기]는 이동 위치 [미정]). 로딩 중에는 알림 행 모양 스켈레톤 3줄을 보여주고, 에러는 전역 토스트로만 알린다(인라인 에러 + [다시 시도] 미구현)
+- **[확정]** 상태 화면 — 빈 화면은 '아직 받은 알림이 없어요' 문구만 있다 ([알림 설정하기]는 이동 위치 [미정]). 로딩 중에는 알림 행 모양 스켈레톤 3줄을 보여주고, 에러는 전역 토스트로만 알린다(인라인 에러 + [다시 시도] 미구현)
 
 ## 푸시 알림
 
@@ -55,7 +55,7 @@
 사용 API: `PUT /users/me/notification-permission` · `GET` · `PATCH /notification-settings`
 
 - **[확정]** OS 권한은 온보딩(`departure-time.tsx`) 사전 안내 다이얼로그의 [알림 받기]와 마이 프로필의 알림 토글에서 요청한다. 결과는 서버에 저장한다
-- **[임시]** 알림 설정은 시안이 없어 별도 화면 없이 프로필 '개인 설정'의 `알림` 줄 토글로 둔다 (`screens/profile/_hooks/use-notification-toggle.ts`)
+- **[확정]** 알림 설정은 별도 화면 없이 프로필 '개인 설정'의 `알림` 줄 토글로 둔다 (`screens/profile/_hooks/use-notification-toggle.ts`)
   - 켜짐 = 서버에 저장된 OS 권한이 `GRANTED`이고 `ACTIVITY`가 켜져 있을 때 (`GET /notification-settings`가 둘 다 준다)
   - 끄기 → `PATCH /notification-settings` `ACTIVITY` 끄기만. OS 권한은 그대로
   - 켜기 → `ACTIVITY`를 켜고 OS 권한 확인: 허용이면 끝 / 아직 묻지 않았으면 권한 팝업 후 결과 저장 / 다시 물을 수 없으면(iOS 한 번, Android 13+ 두 번 거부) 다이얼로그('알림 권한이 꺼져 있어요' · [이동] / [취소]) → [이동]이면 휴대폰 설정(`Linking.openSettings()`)

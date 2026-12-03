@@ -59,12 +59,9 @@ src/
 └ types/        # api.ts 공통 API 타입 · {도메인 코드}/ 요청·응답 타입, 앱 전체 공통 타입
 ```
 
-## 현재 단계: 퍼블리싱 · API 연동 병렬
-
-UT가 끝나고 출시용 화면 퍼블리싱과 API 연동을 함께 진행하는 단계. 모든 화면이 API로 연결되면 이 섹션을 지운다.
+## 상태 · 화면 원칙
 
 - 화면 범위는 [docs/plan_spec.md](docs/plan_spec.md) 「화면 사양」 표에 있는 화면
-- Swagger에 API가 있는 화면 → API 연동 ([docs/api_integration.md](docs/api_integration.md)) / 아직 없는 화면 → `mocks/`로 퍼블리싱하고 API가 나오면 교체
 - Zustand 스토어는 화면 간 공유 상태 · 전역 UI(모달 · 토스트) · 인증(`auth-store`)에만 쓴다. 서버 데이터는 넣지 않는다
 - 화면 안 UI 상태(선택한 칩, 입력값)는 `useState`로만 처리
 - 세션·가드(`Stack.Protected`)로 첫 화면을 고른다 — 비로그인 → 로그인 / 약관 · 온보딩 미완료 → 온보딩 / 완료 → 홈 ([plan_spec.md](docs/plan_spec.md) §4)
