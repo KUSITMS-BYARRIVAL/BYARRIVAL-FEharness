@@ -15,6 +15,7 @@
 | 네이티브 설정을 바꾼 뒤 `run:ios`의 pod install이 "[react-native-firebase] SPM + static linkage is not supported"로 실패 | [ios_local_simulator_build.md](ios_local_simulator_build.md) |
 | Xcode·xcodebuild에서 "Could not resolve package dependencies" — `app-check` 버전 없음 또는 `KakaoSDKFriendCore` binary target 매핑 실패 | [ios_local_simulator_build.md](ios_local_simulator_build.md) |
 | `eas update`가 "Published!"로 끝났는데 출력된 Runtime version이 스토어 빌드 Runtime과 달라 OTA가 적용되지 않음 (이전 OTA는 정상) | [ota_fingerprint_stale_node_modules.md](ota_fingerprint_stale_node_modules.md) |
+| iOS 앱 시작 화면에 예전 버전의 스플래시 이미지가 계속 보임 — 재설치·재부팅해도 남고, 빌드 안의 이미지는 새것 | [ios_splash_cached_image_name.md](ios_splash_cached_image_name.md) |
 
 ## 패턴 — 구현·설계 시 참고
 
