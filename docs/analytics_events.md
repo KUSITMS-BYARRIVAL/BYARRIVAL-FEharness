@@ -88,6 +88,15 @@
 | 자동 | `captureAppLifecycleEvents: true`(기본값) → `Application Installed` · `Opened` · `Became Active` · `Backgrounded` 자동 기록 |
 | 코드 | `track()` 래퍼 함수(내부에서 `posthog.capture`) 1개를 두고 발생 지점마다 한 줄. 기획의 「클릭 자동」도 코드로 한다 — `captureTouches`는 켜지 않음 ([근거](decisions/analytics_click_tracking.md)). 기획의 「서버」도 앱이 API 성공 응답을 받은 직후 코드로 보낸다 — 백엔드 수정 없음 ([근거](decisions/analytics_server_events_from_app.md)) |
 
+### 에러 수집
+
+- JS 에러를 PostHog `$exception` 이벤트로 보낸다 (Error tracking 화면에서 확인)
+  - 화면을 그리다 난 에러: 루트 `PostHogErrorBoundary`(`src/app/_layout.tsx`)가 잡아 보내고 에러 화면(`screens/_components/error-fallback.tsx`)을 보여준다. 「다시 시도」는 바운더리를 초기화해 다시 그린다
+  - 그 밖의 처리되지 않은 에러 · Promise rejection: `errorTracking.autocapture`(`src/lib/analytics.ts`)
+  - console 수집은 켜지 않는다 — 켜면 바운더리가 잡은 에러가 두 번 수집된다
+- 앱 키가 가리키는 PostHog 프로젝트마다 Error tracking 설정의 「Enable exception autocapture」를 켜야 한다. 꺼져 있으면 remote config가 자동 수집을 막는다
+- 범위 밖 (네이티브 빌드 필요): 네이티브 크래시(`@posthog/react-native-plugin` + `nativeCrashes`), 소스맵 업로드. 그 전까지 스택은 번들 기준으로 보인다
+
 ### 배포 후 확인
 
 - App Store Connect 「앱이 수집하는 개인정보」를 수집 항목에 맞게 갱신 (빌드 없이 수정 가능)
